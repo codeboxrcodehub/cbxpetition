@@ -18,12 +18,18 @@ if ( ! defined( 'WPINC' ) ) {
  */
 
 $dir_info    = \Cbx\Petition\Helpers\PetitionHelper::checkUploadDir();
-$petition_id = intval( $post->ID );
+$petition_id = absint( $post->ID );
 
 $disabled_here = ( $petition_id == 0 ) ? '' : '';
 $hide_here     = ( $petition_id == 0 ) ? '' : '';
 
+$save_svg = cbxpetition_esc_svg( cbxpetition_load_svg( 'icon_info', 'app' ) );
 
+$outcome_meanings = cbxpetition_outcome_meanings();
+$outcome_meanings_html = '';
+foreach ($outcome_meanings as $key => $outcome_meaning) {
+    $outcome_meanings_html .= '<p><strong>'.cbxpetition_get_petition_outcome_title($key).'</strong> - '.esc_html($outcome_meaning).'</p>';
+}
 ?>
     <div id="petitioncustom_meta_box_wrapper">
         <div id="cbxpetition_dashboard_tab_wrap">
@@ -42,6 +48,9 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
                 <a href="#cbxpetition_dashboard_content_letter" <?php echo esc_attr( $disabled_here ) . esc_attr( $hide_here ); ?>>
                     <?php esc_attr_e( 'The Letter', 'cbxpetition' ); ?>
                 </a>
+                <a href="#cbxpetition_dashboard_content_outcome" <?php echo esc_attr( $disabled_here ) . esc_attr( $hide_here ); ?>>
+                    <?php esc_attr_e( 'Result/Outcome', 'cbxpetition' ); ?>
+                </a>
                 <?php do_action( 'cbxpetition_meta_tabs_end', $petition_id, $disabled_here, $hide_here ); ?>
             </div>
             <?php do_action( 'cbxpetition_meta_tabs_after', $petition_id, $disabled_here, $hide_here ); ?>
@@ -49,10 +58,10 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
             <?php do_action( 'cbxpetition_meta_contents_before', $petition_id, $disabled_here, $hide_here ); ?>
             <div id="cbxpetition_dashboard_tab_contents">
                 <?php do_action( 'cbxpetition_meta_contents_start', $petition_id, $disabled_here, $hide_here ); ?>
-                <div id="cbxpetition_dashboard_content_intro" class="cbxpetition_dashboard_content_tab  active">
+                <div id="cbxpetition_dashboard_content_intro" class="cbxpetition_dashboard_content_tab cbxpetition_dashboard_content_intro  active">
                     <?php
 
-                    $signature_target = intval( get_post_meta( $petition_id, $prefix . 'signature_target', true ) );
+                    $signature_target = absint( get_post_meta( $petition_id, $prefix . 'signature_target', true ) );
                     $expire_date      = get_post_meta( $petition_id, '_cbxpetition_expire_date', true );
 
                     if ( $signature_target == 0 ) {
@@ -84,40 +93,17 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
                         </div>
                     <?php endif; ?>
                 </div> <!-- #cbxpetition_dashboard_content_intro -->
-                <div id="cbxpetition_dashboard_content_photo" class="cbxpetition_dashboard_content_tab">
+                <div id="cbxpetition_dashboard_content_photo" class="cbxpetition_dashboard_content_tab cbxpetition_dashboard_content_photo">
                     <?php
                     $media_info = get_post_meta( $petition_id, '_cbxpetition_media_info', true );
                     echo '<div data-petition_id="' . intval( $petition_id ) . '" id="cbxpetition_meta_media_photo" class="group cbxpetition_meta_media">';
 
                     // check petition photos
-                    $petition_photos = [];
-
                     $petition_photos = isset( $media_info['petition-photos'] ) ? $media_info['petition-photos'] : [];
 
                     if ( ! is_array( $petition_photos ) ) {
                         $petition_photos = [];
                     }
-
-
-                    //$photo_data = 0;
-
-                    /*if ( sizeof( $petition_photos ) > 0 ) {
-                        $photo_data = 1;
-
-                        $js_data_photos = [];
-                        foreach ( $petition_photos as $petition_photo ) {
-                            $js_data_photos[] = [
-                                'name' => esc_attr( $petition_photo ),
-                                'url'  => esc_url( $dir_info['cbxpetition_base_url'] . $petition_id . '/' . $petition_photo ),
-                                'type' => 'image'
-                            ];
-                        }
-
-                        $js_data = json_encode( $js_data_photos );
-
-
-                        wp_add_inline_script( 'cbxpetition-admin', 'cbxpetition_admin_js_vars.photo.exists = ' . absint( $photo_data ) . '; cbxpetition_admin_js_vars.photo.data = ' . $js_data . ';' );
-                    }*/
 
                     echo '<div id="petition_photos_wrapper">';
 
@@ -151,7 +137,7 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
                             $url_thumb = esc_url( $dir_info['cbxpetition_base_url'] . $petition_id . '/thumbnail/' . $petition_photo );
 
                             echo '<div style="background-image: url(' . esc_url( $url_thumb ) . ');" class="petition_photo" >';
-                            echo '<span class="petition_photo_delete" style="text-align: center;"><a data-file="' . esc_attr( $petition_photo ) . '" class="button primary petition_photo_delete_button" href="#">' . esc_attr__( 'Delete Photo', 'cbxpetition' ) . '</a></span>';
+                            echo '<span class="petition_photo_delete" style="text-align: center;"><a data-file="' . esc_attr( $petition_photo ) . '" class="button error outline petition_photo_delete_button" href="#">' . esc_attr__( 'Delete Photo', 'cbxpetition' ) . '</a></span>';
                             echo '</div>';
                         }
                     }
@@ -162,7 +148,6 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
                     ?>
 
                     <?php
-
                     $petition_banner_url  = '';
                     $petition_banner      = '';
                     $banner_data          = 0;
@@ -189,13 +174,13 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
                     echo esc_attr__( 'Upload Banner', 'cbxpetition' );
                     echo '<input type="file"  id="petition_banner_upload"  />';
                     echo '</span>';
-                    echo '<span role="button" class="button primary petition_banner_delete" style="text-align: center;">' . esc_attr__( 'Delete Banner', 'cbxpetition' ) . '</span>';
+                    echo '<span role="button" class="button error outline petition_banner_delete" style="text-align: center;">' . esc_attr__( 'Delete Banner', 'cbxpetition' ) . '</span>';
                     echo '</div>';//#petition_banner_uploader
                     echo '</div>';//#petition_banner_wrapper
                     echo '</div>';//#cbxpetition_meta_media_photo
                     ?>
                 </div>
-                <div id="cbxpetition_dashboard_content_video" class="cbxpetition_dashboard_content_tab">
+                <div id="cbxpetition_dashboard_content_video" class="cbxpetition_dashboard_content_tab cbxpetition_dashboard_content_video">
                     <?php
                     echo '<div data-petition_id="' . absint( $petition_id ) . '" id="cbxpetition_meta_media_video" class="group cbxpetition_meta_media">';
                     $video_url = $video_title = $video_description = '';
@@ -244,7 +229,7 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
                     echo '</div>'; //#cbxpetition_meta_media_video
                     ?>
                 </div>
-                <div id="cbxpetition_dashboard_content_letter" class="cbxpetition_dashboard_content_tab">
+                <div id="cbxpetition_dashboard_content_letter" class="cbxpetition_dashboard_content_tab cbxpetition_dashboard_content_letter">
                     <?php
                     echo '<div id="cbxpetition_meta_letter" class="group"><div class="cbxpetition_letter_section">';
                     //template for new recipient
@@ -330,6 +315,41 @@ $hide_here     = ( $petition_id == 0 ) ? '' : '';
                     echo '</ul>';
 
                     echo '</div></div>';
+                    ?>
+                </div>
+                <div id="cbxpetition_dashboard_content_outcome" class="cbxpetition_dashboard_content_tab cbxpetition_dashboard_content_outcome">
+                    <?php
+                    //echo '<div id="cbxpetition_meta_outcome" class="group"><div class="cbxpetition_letter_section">';
+
+                    $petition_outcome         = get_post_meta( $petition_id, '_cbxpetition_outcome', true );
+                    $petition_outcome_details = get_post_meta( $petition_id, '_cbxpetition_outcome_details', true );
+                    $petition_outcome_details = is_string( $petition_outcome_details ) ? $petition_outcome_details : '';
+                    $outcomes                 = cbxpetition_outcomes();
+
+                    echo '<div class="cbxpetition_dashboard_edit_field_group">';
+                    echo '<label class="cbxpetition_dashboard_edit_label cbxpetition_dashboard_edit_label_outcome" for="cbxpetition_dashboard_edit_outcome">' . esc_html__( 'Outcome', 'cbxpetition' ) . '</label>';
+
+                    echo '<div class="cbxpetition_dashboard_edit_field_wrapper">';
+                    echo '<select id="cbxpetition_dashboard_edit_outcome" name="cbxpetitionmeta[outcome]" class="cbxpetition_dashboard_edit_field cbxpetition_dashboard_edit_field_outcome">';
+                    echo '<option value="">' . esc_html__( 'Select Outcome', 'cbxpetition' ) . '</option>';
+                    foreach ( $outcomes as $outcome_key => $outcome_label ) {
+                        echo '<option value="' . esc_attr( $outcome_key ) . '"' . selected( $petition_outcome, $outcome_key, false ) . '>' . esc_html( $outcome_label ) . '</option>';
+                    }
+                    echo '</select>';
+
+                    echo '<a class="cbxpetition_dashboard_field_info_trigger" href="#"><i class="cbx-icon">'.wp_kses_post($save_svg).'</i></a>';
+                    echo '<div class="cbxpetition_dashboard_field_info_output notification notification-info"><div class="notification-content"><div class="notification-message">'.wp_kses_post($outcome_meanings_html).'</div></div></div>';
+
+                    echo '</div>';//.cbxpetition_dashboard_edit_field_wrapper
+
+                    echo '</div>';//.cbxpetition_dashboard_edit_field_group
+
+                    echo '<div class="cbxpetition_dashboard_edit_field_group">';
+                    echo '<label class="cbxpetition_dashboard_edit_label cbxpetition_dashboard_edit_label_outcome_details" for="cbxpetition_dashboard_edit_outcome_details">' . esc_html__( 'Outcome Details', 'cbxpetition' ) . '</label>';
+                    echo '<textarea id="cbxpetition_dashboard_edit_outcome_details" name="cbxpetitionmeta[outcome-details]" class="cbxpetition_dashboard_edit_field cbxpetition_dashboard_edit_field_outcome_details" rows="6">' . esc_textarea( $petition_outcome_details ) . '</textarea>';
+                    echo '</div>';//.cbxpetition_dashboard_edit_field_group
+
+                    //echo '</div></div>';
                     ?>
                 </div>
                 <?php do_action( 'cbxpetition_meta_contents_end', $petition_id, $disabled_here, $hide_here ); ?>

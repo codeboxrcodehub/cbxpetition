@@ -119,7 +119,6 @@ class CBXSetting {
         return $this;
     }//end method add_field
 
-
     /**
      * Init settings
      *
@@ -362,6 +361,316 @@ class CBXSetting {
     }//end method get_field_description
 
     /**
+     * Get sanitization callback for given option slug
+     *
+     * @param string $slug option slug
+     *
+     * @return mixed string or bool false
+     */
+    function get_sanitize_callback( $slug = '' ) {
+        if ( empty( $slug ) ) {
+            return false;
+        }
+
+        // Iterate over registered fields and see if we can find proper callback
+        foreach ( $this->settings_fields as $section => $options ) {
+            foreach ( $options as $option ) {
+                if ( $option['name'] != $slug ) {
+                    continue;
+                }
+
+                if ( ( $option['type'] == 'select' && isset( $option['multi'] ) && $option['multi'] ) || $option['type'] == 'multicheck' ) {
+                    $option['sanitize_callback'] = [ $this, 'sanitize_multi_select_check' ];
+                }
+
+                // Return the callback name
+                return isset( $option['sanitize_callback'] ) && is_callable( $option['sanitize_callback'] ) ? $option['sanitize_callback'] : false;
+            }
+        }
+
+        return false;
+    }//end get_sanitize_callback
+
+    /**
+     * Remove empty values from multi select fields (multi select and multi checkbox)
+     *
+     * @param $option_value
+     *
+     * @return array
+     */
+    public function sanitize_multi_select_check( $option_value ) {
+        if ( is_array( $option_value ) ) {
+            return array_filter( $option_value );
+        }
+
+        return $option_value;
+    }//end method sanitize_multi_select_check
+
+    /**
+     * Get the value of a settings field
+     *
+     * @param string $option settings field name
+     * @param string $section the section name this field belongs to
+     * @param string $default default text if it's not found
+     *
+     * @return string
+     */
+    function get_option( $option, $section, $default = '' ) {
+        return $this->get_field( $option, $section, $default );
+    } //end method get_option
+
+    /**
+     * Alt method for get_option
+     *
+     * @param $option
+     * @param $section
+     * @param $default
+     *
+     * @return string
+     */
+    function get_opt( $option, $section, $default = '' ) {
+        return $this->get_option( $option, $section, $default );
+    } //end method get_opt
+
+    /**
+     * alt method for get_option
+     *
+     * @param $option
+     * @param $section
+     * @param $default
+     *
+     * @return string
+     */
+    function get_field( $option, $section, $default = '' ) {
+        $options = get_option( $section );
+
+        // make sure the returned option is an array
+        if ( ! is_array( $options ) ) {
+            return $default;
+        }
+
+        // distinguish between "not saved" vs "saved but empty"
+        if ( array_key_exists( $option, $options ) ) {
+            return $options[ $option ];
+        }
+
+        return $default;
+    } //end method get_field
+
+    /**
+     * Recursively sanitize values inside repeatable fields.
+     *
+     * @param mixed $value
+     *
+     * @return mixed
+     */
+    public function sanitize_repeat( $value ) {
+        if ( is_array( $value ) ) {
+            foreach ( $value as $key => $item ) {
+                $value[ $key ] = $this->sanitize_repeat( $item );
+            }
+
+            return $value;
+        }
+
+        return sanitize_text_field( $value );
+    } //end sanitize_repeat
+
+    /**
+     * Clean label_for or id tad
+     *
+     * @param $str
+     *
+     * @return string
+     */
+    public function settings_clean_label_for( $str ) {
+        $str = str_replace( '][', '_', $str );
+        $str = str_replace( ']', '_', $str );
+
+        return str_replace( '[', '_', $str );
+
+        //return $str;
+    }//end settings_clean_label_for
+
+    /**
+     * Sanitize multi select field
+     *
+     * @param $value
+     *
+     * @return array
+     * @since 2.0.7
+     */
+    function sanitize_multiselect( $value ) {
+        if ( empty( $value ) || ! is_array( $value ) ) {
+            return [];
+        }
+
+        // sanitize each selected value
+        return array_map( 'sanitize_text_field', $value );
+    }//end method sanitize_multiselect
+
+    /**
+     * Get field t ype
+     *
+     * @param $slug
+     *
+     * @return mixed|string
+     * @since 2.0.7
+     */
+    function get_field_type( $slug ) {
+        foreach ( $this->settings_fields as $section => $fields ) {
+            foreach ( $fields as $field ) {
+                if ( $field['name'] === $slug ) {
+                    return $field['type'] ?? 'text';
+                }
+            }
+        }
+
+        return 'text';
+    }//end method get_field_type
+
+    /**
+     * Helper function to find out if the select field is multi
+     *
+     * @param $slug
+     *
+     * @return bool
+     * @since 2.0.7
+     */
+    function is_field_multi( $slug ) {
+        foreach ( $this->settings_fields as $section => $fields ) {
+            foreach ( $fields as $field ) {
+                if ( $field['name'] === $slug ) {
+                    return ! empty( $field['multi'] ) && absint( $field['multi'] ) === 1;
+                }
+            }
+        }
+
+        return false;
+    }//end method is_field_multi
+
+    /**
+     * Sort options based on saved values
+     *
+     * @param $options
+     * @param $saved_values
+     *
+     * @return array|mixed
+     */
+    public function sort_options_by_saved_values( $options, $saved_values ) {
+        // Ensure saved values is an array
+        if ( ! is_array( $saved_values ) ) {
+            return $options;
+        }
+
+        // Filter out any saved keys that are not in options
+        $saved_values = array_filter( $saved_values, function ( $key ) use ( $options ) {
+            return isset( $options[ $key ] );
+        } );
+
+        // Sort options based on saved values order, keeping others at the end
+        $sorted_options = [];
+        foreach ( $saved_values as $key ) {
+            if ( isset( $options[ $key ] ) ) {
+                $sorted_options[ $key ] = $options[ $key ];
+            }
+        }
+
+        // Append any missing options at the end
+        foreach ( $options as $key => $value ) {
+            if ( ! isset( $sorted_options[ $key ] ) ) {
+                $sorted_options[ $key ] = $value;
+            }
+        }
+
+        return $sorted_options;
+    }//end method sort_options_by_saved_values
+
+    /**
+     * Show navigations as tab
+     *
+     * Shows all the settings section labels as tab
+     */
+    function show_navigation() {
+        $html = '<nav class="tabs setting-tabs setting-tabs-nav mb-0">';
+
+        $i = 0;
+
+        $mobile_navs = '<div  class="selecttwo-select-wrapper setting-select-wrapper"><select data-minimum-results-for-search="Infinity" class="setting-select setting-select-nav selecttwo-select">';
+
+        foreach ( $this->settings_sections as $tab ) {
+            $active_class  = ( $i === 0 ) ? 'active' : '';
+            $active_select = ( $i === 0 ) ? ' selected ' : '';
+
+
+            $html        .= sprintf( '<a data-tabid="' . $tab['id'] . '" href="#%1$s" class="%3$s" id="%1$s-tab">%2$s</a>',
+                    $tab['id'], $tab['title'], $active_class );
+            $mobile_navs .= '<option ' . esc_attr( $active_select ) . ' value="' . $tab['id'] . '">' . esc_attr( $tab['title'] ) . '</option>';
+            $i ++;
+        }
+
+
+        $mobile_navs .= '</select></div>';
+        $html        .= '</nav>';
+
+        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo $mobile_navs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    }//end method show_navigation
+
+    /**
+     * Show the section settings forms
+     *
+     * This function displays every sections in a different form
+     */
+    function show_forms() {
+        ?>
+        <div id="setting-tabs-contents">
+            <div id="global_setting_group_actions" class="mb-0">
+                <?php do_action( 'cbxpetition_setting_group_actions_start' ); ?>
+                <a class="button outline primary global_setting_group_action global_setting_group_action_open pull-right"
+                   href="#"><?php esc_html_e( 'Toggle All Sections', 'cbxpetition' ); ?></a>
+                <?php do_action( 'cbxpetition_setting_group_actions_end' ); ?>
+                <div class="clear clearfix"></div>
+            </div>
+            <div class="metabox-holder">
+                <?php
+                $i = 0;
+                foreach ( $this->settings_sections as $form ):
+                    $display_style = ( $i === 0 ) ? '' : 'display: none;';
+                    ?>
+                    <div id="<?php echo esc_attr( $form['id'] ); ?>" class="global_setting_group"
+                         style="<?php echo $display_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                         ?>">
+                        <form method="post" action="options.php" class="cbxpetition_setting_form">
+                            <?php
+                            do_action( 'cbxpetition_setting_form_start', $form );
+                            do_action( 'cbxpetition_setting_form_top_' . $form['id'], $form );
+
+                            settings_fields( $form['id'] );
+                            do_settings_sections( $form['id'] );
+
+                            do_action( 'cbxpetition_setting_form_bottom_' . $form['id'], $form );
+                            do_action( 'cbxpetition_setting_form_end', $form );
+                            ?>
+                            <div class="global_setting_submit_buttons_wrap">
+                                <?php do_action( 'cbxpetition_setting_submit_buttons_start', $form['id'] ); ?>
+                                <?php submit_button( esc_html__( 'Save Settings', 'cbxpetition' ),
+                                        'button primary submit_setting', 'submit', true,
+                                        [ 'id' => 'submit_' . esc_attr( $form['id'] ) ] ); ?>
+                                <?php do_action( 'cbxpetition_setting_submit_buttons_end', $form['id'] ); ?>
+                            </div>
+                        </form>
+                    </div>
+                    <?php
+                    $i ++;
+                endforeach;
+                ?>
+            </div>
+        </div>
+        <?php
+    }//end show_forms
+
+    /**
      * Displays heading field using h3
      *
      * @param array $args
@@ -513,7 +822,6 @@ class CBXSetting {
 
         echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }//end method callback_email
-
 
     /**
      * Displays an url field for a settings field
@@ -691,7 +999,6 @@ class CBXSetting {
         echo $html; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }//end method callback_multicheck
 
-
     /**
      * Displays a select box for a settings field
      *
@@ -855,7 +1162,6 @@ class CBXSetting {
 
         echo $html;//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }//end method callback_page
-
 
     /**
      * Displays a file upload field for a settings field
@@ -1124,330 +1430,4 @@ class CBXSetting {
 
         echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }//end method callback_file_extensions_checker
-
-
-    /**
-     * check if any array is associative
-     *
-     * @param array $array
-     *
-     * @return bool
-     */
-    private function is_associate( array $array ) {
-        return count( array_filter( array_keys( $array ), 'is_string' ) ) > 0;
-    }
-
-    /**
-     * Get sanitization callback for given option slug
-     *
-     * @param string $slug option slug
-     *
-     * @return mixed string or bool false
-     */
-    function get_sanitize_callback( $slug = '' ) {
-        if ( empty( $slug ) ) {
-            return false;
-        }
-
-        // Iterate over registered fields and see if we can find proper callback
-        foreach ( $this->settings_fields as $section => $options ) {
-            foreach ( $options as $option ) {
-                if ( $option['name'] != $slug ) {
-                    continue;
-                }
-
-                if ( ( $option['type'] == 'select' && isset( $option['multi'] ) && $option['multi'] ) || $option['type'] == 'multicheck' ) {
-                    $option['sanitize_callback'] = [ $this, 'sanitize_multi_select_check' ];
-                }
-
-                // Return the callback name
-                return isset( $option['sanitize_callback'] ) && is_callable( $option['sanitize_callback'] ) ? $option['sanitize_callback'] : false;
-            }
-        }
-
-        return false;
-    }//end get_sanitize_callback
-
-    /**
-     * Remove empty values from multi select fields (multi select and multi checkbox)
-     *
-     * @param $option_value
-     *
-     * @return array
-     */
-    public function sanitize_multi_select_check( $option_value ) {
-        if ( is_array( $option_value ) ) {
-            return array_filter( $option_value );
-        }
-
-        return $option_value;
-    }//end method sanitize_multi_select_check
-
-
-    /**
-     * Get the value of a settings field
-     *
-     * @param string $option settings field name
-     * @param string $section the section name this field belongs to
-     * @param string $default default text if it's not found
-     *
-     * @return string
-     */
-    function get_option( $option, $section, $default = '' ) {
-        return $this->get_field( $option, $section, $default );
-    } //end method get_option
-
-    /**
-     * Alt method for get_option
-     *
-     * @param $option
-     * @param $section
-     * @param $default
-     *
-     * @return string
-     */
-    function get_opt( $option, $section, $default = '' ) {
-        return $this->get_option( $option, $section, $default );
-    } //end method get_opt
-
-    /**
-     * alt method for get_option
-     *
-     * @param $option
-     * @param $section
-     * @param $default
-     *
-     * @return string
-     */
-    function get_field( $option, $section, $default = '' ) {
-        $options = get_option( $section );
-
-        // make sure the returned option is an array
-        if ( ! is_array( $options ) ) {
-            return $default;
-        }
-
-        // distinguish between "not saved" vs "saved but empty"
-        if ( array_key_exists( $option, $options ) ) {
-            return $options[ $option ];
-        }
-
-        return $default;
-    } //end method get_field
-
-    /**
-     * Recursively sanitize values inside repeatable fields.
-     *
-     * @param mixed $value
-     *
-     * @return mixed
-     */
-    public function sanitize_repeat( $value ) {
-        if ( is_array( $value ) ) {
-            foreach ( $value as $key => $item ) {
-                $value[ $key ] = $this->sanitize_repeat( $item );
-            }
-
-            return $value;
-        }
-
-        return sanitize_text_field( $value );
-    } //end sanitize_repeat
-
-    /**
-     * Clean label_for or id tad
-     *
-     * @param $str
-     *
-     * @return string
-     */
-    public function settings_clean_label_for( $str ) {
-        $str = str_replace( '][', '_', $str );
-        $str = str_replace( ']', '_', $str );
-
-        return str_replace( '[', '_', $str );
-
-        //return $str;
-    }//end settings_clean_label_for
-
-    /**
-     * Sanitize multi select field
-     *
-     * @param $value
-     *
-     * @return array
-     * @since 2.0.7
-     */
-    function sanitize_multiselect( $value ) {
-        if ( empty( $value ) || ! is_array( $value ) ) {
-            return [];
-        }
-
-        // sanitize each selected value
-        return array_map( 'sanitize_text_field', $value );
-    }//end method sanitize_multiselect
-
-    /**
-     * Get field t ype
-     *
-     * @param $slug
-     *
-     * @return mixed|string
-     * @since 2.0.7
-     */
-    function get_field_type( $slug ) {
-        foreach ( $this->settings_fields as $section => $fields ) {
-            foreach ( $fields as $field ) {
-                if ( $field['name'] === $slug ) {
-                    return $field['type'] ?? 'text';
-                }
-            }
-        }
-
-        return 'text';
-    }//end method get_field_type
-
-
-    /**
-     * Helper function to find out if the select field is multi
-     *
-     * @param $slug
-     *
-     * @return bool
-     * @since 2.0.7
-     */
-    function is_field_multi( $slug ) {
-        foreach ( $this->settings_fields as $section => $fields ) {
-            foreach ( $fields as $field ) {
-                if ( $field['name'] === $slug ) {
-                    return ! empty( $field['multi'] ) && absint( $field['multi'] ) === 1;
-                }
-            }
-        }
-
-        return false;
-    }//end method is_field_multi
-
-    /**
-     * Sort options based on saved values
-     *
-     * @param $options
-     * @param $saved_values
-     *
-     * @return array|mixed
-     */
-    public function sort_options_by_saved_values( $options, $saved_values ) {
-        // Ensure saved values is an array
-        if ( ! is_array( $saved_values ) ) {
-            return $options;
-        }
-
-        // Filter out any saved keys that are not in options
-        $saved_values = array_filter( $saved_values, function ( $key ) use ( $options ) {
-            return isset( $options[ $key ] );
-        } );
-
-        // Sort options based on saved values order, keeping others at the end
-        $sorted_options = [];
-        foreach ( $saved_values as $key ) {
-            if ( isset( $options[ $key ] ) ) {
-                $sorted_options[ $key ] = $options[ $key ];
-            }
-        }
-
-        // Append any missing options at the end
-        foreach ( $options as $key => $value ) {
-            if ( ! isset( $sorted_options[ $key ] ) ) {
-                $sorted_options[ $key ] = $value;
-            }
-        }
-
-        return $sorted_options;
-    }//end method sort_options_by_saved_values
-
-    /**
-     * Show navigations as tab
-     *
-     * Shows all the settings section labels as tab
-     */
-    function show_navigation() {
-        $html = '<nav class="tabs setting-tabs setting-tabs-nav mb-0">';
-
-        $i = 0;
-
-        $mobile_navs = '<div  class="selecttwo-select-wrapper setting-select-wrapper"><select data-minimum-results-for-search="Infinity" class="setting-select setting-select-nav selecttwo-select">';
-
-        foreach ( $this->settings_sections as $tab ) {
-            $active_class  = ( $i === 0 ) ? 'active' : '';
-            $active_select = ( $i === 0 ) ? ' selected ' : '';
-
-
-            $html        .= sprintf( '<a data-tabid="' . $tab['id'] . '" href="#%1$s" class="%3$s" id="%1$s-tab">%2$s</a>',
-                    $tab['id'], $tab['title'], $active_class );
-            $mobile_navs .= '<option ' . esc_attr( $active_select ) . ' value="' . $tab['id'] . '">' . esc_attr( $tab['title'] ) . '</option>';
-            $i ++;
-        }
-
-
-        $mobile_navs .= '</select></div>';
-        $html        .= '</nav>';
-
-        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo $mobile_navs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-    }//end method show_navigation
-
-    /**
-     * Show the section settings forms
-     *
-     * This function displays every sections in a different form
-     */
-    function show_forms() {
-        ?>
-        <div id="setting-tabs-contents">
-            <div id="global_setting_group_actions" class="mb-0">
-                <?php do_action( 'cbxpetition_setting_group_actions_start' ); ?>
-                <a class="button outline primary global_setting_group_action global_setting_group_action_open pull-right"
-                   href="#"><?php esc_html_e( 'Toggle All Sections', 'cbxpetition' ); ?></a>
-                <?php do_action( 'cbxpetition_setting_group_actions_end' ); ?>
-                <div class="clear clearfix"></div>
-            </div>
-            <div class="metabox-holder">
-                <?php
-                $i = 0;
-                foreach ( $this->settings_sections as $form ):
-                    $display_style = ( $i === 0 ) ? '' : 'display: none;';
-                    ?>
-                    <div id="<?php echo esc_attr( $form['id'] ); ?>" class="global_setting_group"
-                         style="<?php echo $display_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                         ?>">
-                        <form method="post" action="options.php" class="cbxpetition_setting_form">
-                            <?php
-                            do_action( 'cbxpetition_setting_form_start', $form );
-                            do_action( 'cbxpetition_setting_form_top_' . $form['id'], $form );
-
-                            settings_fields( $form['id'] );
-                            do_settings_sections( $form['id'] );
-
-                            do_action( 'cbxpetition_setting_form_bottom_' . $form['id'], $form );
-                            do_action( 'cbxpetition_setting_form_end', $form );
-                            ?>
-                            <div class="global_setting_submit_buttons_wrap">
-                                <?php do_action( 'cbxpetition_setting_submit_buttons_start', $form['id'] ); ?>
-                                <?php submit_button( esc_html__( 'Save Settings', 'cbxpetition' ),
-                                        'button primary submit_setting', 'submit', true,
-                                        [ 'id' => 'submit_' . esc_attr( $form['id'] ) ] ); ?>
-                                <?php do_action( 'cbxpetition_setting_submit_buttons_end', $form['id'] ); ?>
-                            </div>
-                        </form>
-                    </div>
-                    <?php
-                    $i ++;
-                endforeach;
-                ?>
-            </div>
-        </div>
-        <?php
-    }//end show_forms
-
-
 }//end class CBXSetting

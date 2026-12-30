@@ -16,11 +16,11 @@ class ComposerStaticInitbbb171607e424b8e2889b18b196f9338
     );
 
     public static $prefixLengthsPsr4 = array (
-        'S' => 
+        'S' =>
         array (
             'Symfony\\Polyfill\\Php80\\' => 23,
         ),
-        'C' => 
+        'C' =>
         array (
             'Cbx\\Petition\\' => 13,
             'CbxPetitionScoped\\enshrined\\svgSanitize\\' => 40,
@@ -35,44 +35,44 @@ class ComposerStaticInitbbb171607e424b8e2889b18b196f9338
     );
 
     public static $prefixDirsPsr4 = array (
-        'Symfony\\Polyfill\\Php80\\' => 
+        'Symfony\\Polyfill\\Php80\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
-        'Cbx\\Petition\\' => 
+        'Cbx\\Petition\\' =>
         array (
             0 => __DIR__ . '/../..' . '/includes',
         ),
-        'CbxPetitionScoped\\enshrined\\svgSanitize\\' => 
+        'CbxPetitionScoped\\enshrined\\svgSanitize\\' =>
         array (
             0 => __DIR__ . '/..' . '/enshrined/svg-sanitize/src',
         ),
-        'CbxPetitionScoped\\Symfony\\Component\\CssSelector\\' => 
+        'CbxPetitionScoped\\Symfony\\Component\\CssSelector\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/css-selector',
         ),
-        'CbxPetitionScoped\\Soundasleep\\' => 
+        'CbxPetitionScoped\\Soundasleep\\' =>
         array (
             0 => __DIR__ . '/..' . '/soundasleep/html2text/src',
         ),
-        'CbxPetitionScoped\\Sabberworm\\CSS\\' => 
+        'CbxPetitionScoped\\Sabberworm\\CSS\\' =>
         array (
             0 => __DIR__ . '/..' . '/sabberworm/php-css-parser/src',
         ),
-        'CbxPetitionScoped\\Psr\\Http\\Message\\' => 
+        'CbxPetitionScoped\\Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'CbxPetitionScoped\\Pelago\\Emogrifier\\' => 
+        'CbxPetitionScoped\\Pelago\\Emogrifier\\' =>
         array (
             0 => __DIR__ . '/..' . '/pelago/emogrifier/src',
         ),
-        'CbxPetitionScoped\\Intervention\\Image\\' => 
+        'CbxPetitionScoped\\Intervention\\Image\\' =>
         array (
             0 => __DIR__ . '/..' . '/intervention/image/src/Intervention/Image',
         ),
-        'CbxPetitionScoped\\GuzzleHttp\\Psr7\\' => 
+        'CbxPetitionScoped\\GuzzleHttp\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),

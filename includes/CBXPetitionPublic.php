@@ -63,12 +63,17 @@ class CBXPetitionPublic {
 		$enable_auto_integration = $settings->get_field( 'enable_auto_integration', 'cbxpetition_general', 'on' );
 
 		if ( $enable_auto_integration == 'on' && is_singular( 'cbxpetition' ) ) {
-
 			$auto_integration_before = $settings->get_field( 'auto_integration_before', 'cbxpetition_general', [] );
 			$auto_integration_after  = $settings->get_field( 'auto_integration_after', 'cbxpetition_general', [] );
 
-			//$before_content .= do_shortcode( '[cbxpetition_banner]' );
-			//$before_content .= do_shortcode( '[cbxpetition_stat]' );
+
+            if(!is_array($auto_integration_before)) $auto_integration_before = [];
+            if(!is_array($auto_integration_after)) $auto_integration_after = [];
+
+			/*$before_content .= do_shortcode( '[cbxpetition_banner]' );
+			$before_content .= do_shortcode( '[cbxpetition_stat]' );
+			$before_content .= do_shortcode( '[cbxpetition_outcome]' );*/
+
 			if ( is_array( $auto_integration_before ) && sizeof( $auto_integration_before ) > 0 ) {
 				foreach ( $auto_integration_before as $short_key ) {
 
@@ -118,7 +123,7 @@ class CBXPetitionPublic {
 	/**
 	 * Extra query vars adding for dynamic url
 	 *
-	 * @param  array  $vars
+	 * @param array $vars
 	 *
 	 * @return array
 	 * @since 1.0.4
@@ -337,7 +342,7 @@ class CBXPetitionPublic {
 							'confirm'                => 'yes'
 						], home_url( '/' ) ) ) . '">' . esc_html__( 'Yes, Delete My Signature',
 							'cbxpetition' ) . '</a> ';
-					$confirmation_message .= '<a class="button button-cancel" href="' . esc_url( get_permalink( $petition_id ) ) . '">' . esc_html__( 'Cancel',
+					$confirmation_message .= '<a class="button secondary outline button-cancel" href="' . esc_url( get_permalink( $petition_id ) ) . '">' . esc_html__( 'Cancel',
 							'cbxpetition' ) . '</a>';
 					$confirmation_message .= '</p>';
 					$confirmation_message .= '</div>';
@@ -370,9 +375,9 @@ class CBXPetitionPublic {
 					$confirmation_message .= '<p><strong>' . esc_html__( 'Petition:',
 							'cbxpetition' ) . '</strong> <a target="_blank" href="' . esc_url( get_permalink( $petition_id ) ) . '">' . esc_html( get_the_title( $petition_id ) ) . '</a></p>';
 					$confirmation_message .= '<p style="margin-top: 20px;">';
-					$confirmation_message .= '<a class="button primary" href="' . esc_url( $petition_url ) . '">' . esc_html__( 'View Petition',
+					$confirmation_message .= '<a class="button secondary outline" href="' . esc_url( $petition_url ) . '">' . esc_html__( 'View Petition',
 							'cbxpetition' ) . '</a>';
-					$confirmation_message .= '<a class="button" href="' . esc_url( home_url() ) . '">' . esc_html__( 'Go to Home',
+					$confirmation_message .= '<a class="button secondary" href="' . esc_url( home_url() ) . '">' . esc_html__( 'Go to Home',
 							'cbxpetition' ) . '</a>';
 					$confirmation_message .= '</p>';
 					$confirmation_message .= '</div>';
@@ -382,7 +387,7 @@ class CBXPetitionPublic {
 					$confirmation_message = '<div class="cbxpetition-alert cbxpetition-alert-danger">';
 					$confirmation_message .= '<p>' . esc_html__( 'Sorry, failed to delete signature. Please try again or contact support.',
 							'cbxpetition' ) . '</p>';
-					$confirmation_message .= '<p><a class="button primary" href="' . esc_url( $petition_url ) . '">' . esc_html__( 'Click to go petition page',
+					$confirmation_message .= '<p><a class="button secondary outline" href="' . esc_url( $petition_url ) . '">' . esc_html__( 'Click to go petition page',
 							'cbxpetition' ) . '</a></p>';
 					$confirmation_message .= '</div>';
 				}
@@ -397,7 +402,7 @@ class CBXPetitionPublic {
 				$confirmation_message = '<div class="cbxpetition-alert cbxpetition-alert-info">';
 				$confirmation_message .= '<p>' . esc_html__( 'Sorry, signature not found or invalid delete token.',
 						'cbxpetition' ) . '</p>';
-				$confirmation_message .= '<p><a class="button primary" href="' . esc_url( home_url() ) . '">' . esc_html__( 'Click to go home',
+				$confirmation_message .= '<p><a class="button secondary outline" href="' . esc_url( home_url() ) . '">' . esc_html__( 'Click to go home',
 						'cbxpetition' ) . '</a></p>';
 				$confirmation_message .= '</div>';
 
@@ -972,11 +977,88 @@ class CBXPetitionPublic {
 	 *
 	 * @return void
 	 */
-	public function loop_item_title($petition_id) {
+	public function loop_item_title( $petition_id ) {
 		?>
-		<h2 class="cbxpetition_loop_item-title cbxpetition_loop_item-title-archive">
-			<a href="<?php echo esc_url(get_the_permalink()); ?>"><?php echo esc_html(get_the_title()); ?></a>
-		</h2>
+        <h2 class="cbxpetition_loop_item-title cbxpetition_loop_item-title-archive">
+            <a href="<?php echo esc_url( get_the_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+        </h2>
 		<?php
 	}//end method loop_item_title
+
+	/**
+	 * @return void
+	 */
+	public function petition_stat_boxes() {
+		global $pagenow;
+
+        //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash($_GET['post_type']) ) : '';
+
+		if ( $pagenow !== 'edit.php' || $post_type !== 'cbxpetition' ) {
+			return;
+		}
+
+		//phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash($_GET['page']) ) : '';
+
+		if ( $page != '' ) {
+			return;
+		}
+
+		$total_petition = wp_count_posts( 'cbxpetition' );
+		$total_petition = array_sum( (array) $total_petition );
+
+		$total_signature     = cbxpetition_petition_total_signature();
+		$create_petition_url = admin_url( 'post-new.php?post_type=cbxpetition' );
+
+		echo '<div id="cbxpetition_admin_dashboard">';
+		echo '<div class="petition-dashboard-stats">
+            <div class="petition-dashboard-stat">
+                <div class="petition-dashboard-stat__icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M7 3h8l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor"
+                              stroke-width="1.8" stroke-linejoin="round"></path>
+                        <path d="M15 3v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                        <path d="M9 12h6M9 15.5h6M9 8.5h3" stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="petition-dashboard-stat__value">' . esc_html(number_format_i18n( $total_petition )) . '</div>
+                    <div class="petition-dashboard-stat__label">' . esc_html__( 'Total Petitions', 'cbxpetition' ) . '</div>
+                </div>
+            </div>
+            <div class="petition-dashboard-stat">
+                <div class="petition-dashboard-stat__icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M3 17c2-3 4-1 6-3 2.5-2.5 1-5 3.5-6.5C15 6 17 7 19 5" stroke="currentColor"
+                              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M15.5 4.5 19 3l-1.5 3.5" stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M3 20h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="petition-dashboard-stat__value">' . esc_html(number_format_i18n( $total_signature )) . '</div>
+                    <div class="petition-dashboard-stat__label">' . esc_html__( 'Total Signatures', 'cbxpetition' ) . '</div>
+                </div>
+            </div>';
+
+		if ( cbxpetition_current_user_can_create_post_type( 'cbxpetition' ) ) {
+			echo '<a href="' . esc_url( $create_petition_url ) . '" class="petition-dashboard-cta">
+                    <div class="petition-dashboard-cta__text">
+                        <span class="petition-dashboard-cta__title">' . esc_html__( 'Create New Petition', 'cbxpetition' ) . '</span>
+                        <span class="petition-dashboard-cta__sub">' . esc_html__( 'Start a new campaign', 'cbxpetition' ) . '</span>
+                    </div>
+                    <div class="petition-dashboard-cta__icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                </a>';
+		}
+
+		echo '</div>';
+		echo '</div>';
+	}//end method petition_stat_boxes
 }//end class CBXPetitionPublic

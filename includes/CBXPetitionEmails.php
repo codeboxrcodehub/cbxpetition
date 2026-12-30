@@ -76,6 +76,7 @@ class CBXPetitionEmails {
 
 		$this->emails['new_sign_admin_alert']    = include __DIR__ . '/Emails/CBXPetitionNewSignAdminAlertEmail.php';
 		$this->emails['new_sign_user_alert']     = include __DIR__ . '/Emails/CBXPetitionNewSignUserAlertEmail.php';
+		$this->emails['new_sign_owner_alert']    = include __DIR__ . '/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php';
 		$this->emails['sign_approve_user_email'] = include __DIR__ . '/Emails/CBXPetitionSignApproveUserEmail.php';
 
 		$this->emails = apply_filters( 'cbxpetition_email_classes', $this->emails );

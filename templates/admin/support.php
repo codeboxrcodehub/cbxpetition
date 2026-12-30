@@ -17,7 +17,7 @@ $doc_url    = PetitionHelper::url_utmy( 'https://codeboxr.com/doc/cbxpetition-do
             <div class="row">
                 <div class="col-12">
                     <h1 class="wp-heading-inline wp-heading-inline-cbxpetition">
-                        <?php esc_html_e( 'Petition: Support & Docs', 'cbxpetition' ); ?>
+                        <?php esc_html_e( 'CBX Petition – Online Petitions & Campaigns: Support & Docs', 'cbxpetition' ); ?>
 
                     </h1>
                     <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=cbxpetition&page=cbxpetition-settings' ) ); ?>"
@@ -27,11 +27,6 @@ $doc_url    = PetitionHelper::url_utmy( 'https://codeboxr.com/doc/cbxpetition-do
             <div class="row">
                 <div class="col-6">
                     <div class="cbx-backend-card">
-                        <div class="header">
-                            <div class="text">
-                                <h2><?php esc_html_e( 'Get Free & Pro Addons', 'cbxpetition' ); ?></h2>
-                            </div>
-                        </div>
                         <div class="content">
                             <div class="cbx-backend-row">
                                 <div class="cbx-backend-col col-xs-12 text-xs-left">
@@ -40,7 +35,7 @@ $doc_url    = PetitionHelper::url_utmy( 'https://codeboxr.com/doc/cbxpetition-do
                                             <div class="feature-card-header">
                                                 <a href="<?php echo esc_url( $plugin_url ); ?>"
                                                    target="_blank"> <img
-                                                            src="https://codeboxr.com/wp-content/uploads/productshots/11409-banner.webp"
+                                                            src="<?php echo esc_url( CBXPETITION_ROOT_URL . 'assets/images/11409-profile.webp' ); ?>"
                                                             alt="CBX Petition for WordPress"/> </a>
 
                                             </div>
@@ -48,7 +43,11 @@ $doc_url    = PetitionHelper::url_utmy( 'https://codeboxr.com/doc/cbxpetition-do
                                                 <h3>
                                                     <a href="<?php echo esc_url( $plugin_url ); ?>"
                                                        target="_blank">CBX Petition Pro Addon</a></h3>
-                                                <p>Pro features for CBX Petition plugin.</p>
+                                                <p>CBX Petition for WordPress makes it easy to create, manage, and
+                                                    showcase online petitions—right from your WordPress dashboard.
+                                                    Whether you’re driving change locally or globally, this plugin gives
+                                                    you the tools to build momentum, collect signatures and inspire
+                                                    action.</p>
                                             </div>
                                         </div>
                                     </div>
@@ -91,21 +90,63 @@ $doc_url    = PetitionHelper::url_utmy( 'https://codeboxr.com/doc/cbxpetition-do
                                 <ul>
                                     <li>
                                         <a rel="external" target="_blank"
-                                           href="https://comforterp.com/product/comfort-accounting-accounting-solution-for-wordpress">Comfort
-                                            Accounting</a></li>
+                                           href="https://comforterp.com/product/comfort-accounting-accounting-solution-for-wordpress">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"
+                                                      fill="none" stroke="currentColor" stroke-width="1.8"
+                                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            Comfort Accounting
+                                        </a>
+                                    </li>
+
                                     <li>
                                         <a rel="external" target="_blank"
-                                           href="https://comforterp.com/product/comfort-inventory-and-invoice-complete-invoice-plugin-for-wordpress">Comfort
-                                            Inventory & Invoice</a></li>
-                                    <li><a rel="external" target="_blank"
-                                           href="https://comforthrm.com/product/comfort-resume-wordpress-resume-builder-plugin">Comfort
-                                            Resume</a></li>
-                                    <li><a rel="external" target="_blank"
-                                           href="https://comforthrm.com/product/comfort-job-wordpress-job-board-plugin">Comfort
-                                            Job Board</a></li>
-                                    <li><a rel="external" target="_blank"
-                                           href="https://comforthrm.com/product/comfort-job-application-plugin-for-wordpress">Comfort
-                                            Job Application</a></li>
+                                           href="https://comforterp.com/product/comfort-inventory-and-invoice-complete-invoice-plugin-for-wordpress">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M4 5h16v14H4zM4 9h16M8 5v4M12 13h5M8 13h1M8 17h1"
+                                                      fill="none" stroke="currentColor" stroke-width="1.8"
+                                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            Comfort Inventory &amp; Invoice
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a rel="external" target="_blank"
+                                           href="https://comforterp.com/product/comfort-resume-wordpress-resume-builder-plugin">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"
+                                                      fill="none" stroke="currentColor" stroke-width="1.8"
+                                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            Comfort Resume
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a rel="external" target="_blank"
+                                           href="https://comforterp.com/product/comfort-job-wordpress-job-board-plugin">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M4 7h16v13H4zM9 7V5h6v2M4 11h16M10 11v3h4v-3"
+                                                      fill="none" stroke="currentColor" stroke-width="1.8"
+                                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            Comfort Job Board
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a rel="external" target="_blank"
+                                           href="https://comforterp.com/product/comfort-job-application-plugin-for-wordpress">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h6M9 16h4"
+                                                      fill="none" stroke="currentColor" stroke-width="1.8"
+                                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            Comfort Job Application
+                                        </a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -117,48 +158,41 @@ $doc_url    = PetitionHelper::url_utmy( 'https://codeboxr.com/doc/cbxpetition-do
                             </div>
                         </div>
                         <div class="content">
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.15
-                                </p>
-                                <ul>
-                                    <li>[new] New email template system</li>
-                                    <li>[new] Two new email templates</li>
-                                    <li>[new] On submit signature shows a message</li>
-                                    <li>[updated] Core plugin 2.0.15 released</li>
-                                    <li>[updated] Plugin check V2.0.0 coding standard compatible</li>
-                                    <li>[updated] WordPress 7.0 Compatible</li>
-                                    <li>[misc] Lots of ui/ux related improvement</li>
-                                    <li>[misc] Petition archive template improved</li>
-                                </ul>
-                            </div>
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.14
-                                </p>
-                                <ul>
-                                    <li>[updated] Misc changes</li>
-                                    <li>[updated] Pro Addon V2.0.9 released</li>
-                                </ul>
-                            </div>
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.13
-                                </p>
-                                <ul>
-                                    <li>Plugin setting's left menu hides in some cases(fixed)</li>
-                                </ul>
-                            </div>
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.12
-                                </p>
-                                <ul>
-                                    <li>[updated] WordPress Core 6.9 compatible</li>
-                                    <li>[updated] Plugin Check 1.8.0 compatible</li>
-                                    <li>[updated] Pro Addon 2.0.8 released</li>
-                                    <li>[improvement] Misc improvement</li>
-                                </ul>
+                            <div class="releases">
+                                <div class="release">
+                                    <h3>Version 2.0.16</h3>
+                                    <ul>
+                                        <li class="updated">WordPress 7.2 Compatible.</li>
+                                        <li class="updated">Pro Addon V2.0.11 released.</li>
+                                        <li class="new">Added new function cbxpetition_outcome_meanings.</li>
+                                        <li class="new">Added new function cbxpetition_outcomes.</li>
+                                        <li class="new">Added new function cbxpetition_get_user_signature_count.</li>
+                                        <li class="new">Added new function cbxpetition_is_petition_expired.</li>
+                                        <li class="new">Added new feature for petition outcome.</li>
+                                        <li class="new">Frontend signature moderation.</li>
+                                        <li class="new">New signature notification for petition owner.</li>
+                                    </ul>
+                                </div>
+                                <div class="release">
+                                    <h3>Version 2.0.15</h3>
+                                    <ul>
+                                        <li class="new">New email template system.</li>
+                                        <li class="new">Two new email templates.</li>
+                                        <li class="new">On submit signature shows a message.</li>
+                                        <li class="updated">Core plugin 2.0.15 released.</li>
+                                        <li class="updated">Plugin check V2.0.0 coding standard compatible.</li>
+                                        <li class="updated">WordPress 7.0 Compatible.</li>
+                                        <li class="improvements">[misc] Lots of ui/ux related improvement.</li>
+                                        <li class="improvements">[misc] Petition archive template improved.</li>
+                                    </ul>
+                                </div>
+                                <div class="release">
+                                    <h3>Version 2.0.14</h3>
+                                    <ul>
+                                        <li class="updated">Misc changes.</li>
+                                        <li class="updated">Pro Addon V2.0.9 released.</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -169,49 +203,32 @@ $doc_url    = PetitionHelper::url_utmy( 'https://codeboxr.com/doc/cbxpetition-do
                             </div>
                         </div>
                         <div class="content">
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.10
-                                </p>
-                                <ul>
-                                    <li>[new] Adopted new email template with core</li>
-                                    <li>[updated] Core plugin 2.0.15 released</li>
-                                    <li>[updated] Plugin check V2.0.0 coding standard compatible</li>
-                                    <li>[updated] WordPress 7.0 Compatible</li>
-                                </ul>
-                            </div>
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.9
-                                </p>
-                                <ul>
-                                    <li>[updated] Uncanny integration for on signature submit for petition - added
-                                        category taxonomy condition
-                                    </li>
-                                    <li>[updated] Core plugin 2.0.14 released</li>
-                                </ul>
-                            </div>
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.8
-                                </p>
-                                <ul>
-                                    <li>[new] Gamipress integration</li>
-                                    <li>[new] Uncanny Automator integration</li>
-                                    <li>[updated] WordPress Core 6.9 compatible</li>
-                                    <li>[updated] Plugin Check 1.8.0 compatible</li>
-                                    <li>[updated] Core plugin 2.0.12 released</li>
-                                    <li>[improvement] Misc improvement</li>
-                                </ul>
-                            </div>
-                            <div class="cbx-backend-settings-row">
-                                <p>
-                                    Version - 2.0.7
-                                </p>
-                                <ul>
-                                    <li>[improvement] Misc improvement</li>
-                                    <li>[updated] Core plugin 2.0.11 released</li>
-                                </ul>
+                            <div class="releases">
+                                <div class="release">
+                                    <h3>Version 2.0.11</h3>
+                                    <ul>
+                                        <li class="updated">WordPress 7.2 Compatible.</li>
+                                        <li class="updated">Core plugin 2.0.16 released.</li>
+                                        <li class="new">Frontend signature notification and moderation.</li>
+                                        <li class="new">Added Outcome display Elementor widget.</li>
+                                    </ul>
+                                </div>
+                                <div class="release">
+                                    <h3>Version 2.0.10</h3>
+                                    <ul>
+                                        <li class="new">Adopted new email template with core.</li>
+                                        <li class="updated">Core plugin 2.0.15 released.</li>
+                                        <li class="updated">WordPress 7.0 Compatible.</li>
+                                        <li class="updated">Plugin check V2.0.0 coding standard compatible.</li>
+                                    </ul>
+                                </div>
+                                <div class="release">
+                                    <h3>Version 2.0.9</h3>
+                                    <ul>
+                                        <li class="updated">Uncanny integration for on signature submit for petition - added category taxonomy condition.</li>
+                                        <li class="updated">Core plugin 2.0.14 released.</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>

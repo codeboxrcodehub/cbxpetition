@@ -21,7 +21,6 @@ if ( ! function_exists( 'is_cbxpetition' ) ) {
 
 
 if ( ! function_exists( 'is_petition_dashboard' ) ) {
-
 	/**
 	 * Is_shop - Returns true when viewing the product type archive (shop).
 	 *
@@ -29,7 +28,7 @@ if ( ! function_exists( 'is_petition_dashboard' ) ) {
 	 */
 	function is_petition_dashboard() {
 		$settings            = new CBXPetition_Settings();
-		$user_dashboard_page = intval( $settings->get_field( 'user_dashboard_page', 'cbxpetition_front_settings', 0 ) );
+		$user_dashboard_page = absint( $settings->get_field( 'user_dashboard_page', 'cbxpetition_front_settings', 0 ) );
 
 		return ( is_page( $user_dashboard_page ) );
 	}
@@ -539,6 +538,13 @@ if ( ! function_exists( 'cbxpetition_is_current_user_petition_owner' ) ) {
 }
 
 if ( ! function_exists( 'cbxpetition_signature_count' ) ) {
+	/**
+	 * Total signature count of a petition
+	 *
+	 * @param $petition_id
+	 *
+	 * @return int
+	 */
 	function cbxpetition_signature_count( $petition_id = 0 ) {
 		$count = 0;
 
@@ -549,6 +555,18 @@ if ( ! function_exists( 'cbxpetition_signature_count' ) ) {
 
 		return PetitionHelper::petitionSignatureCount( $petition_id );
 	}//end function cbxpetition_signature_count
+}
+
+if ( ! function_exists( 'cbxpetition_petition_total_signature' ) ) {
+	/**
+	 * Total signature of all petitions
+	 *
+	 * @return int
+	 * @since 2.0.6
+	 */
+	function cbxpetition_petition_total_signature() {
+		return PetitionHelper::petitionTotalSignature();
+	}//end function cbxpetition_petition_total_signature
 }
 
 if ( ! function_exists( 'cbxpetition_default_categories' ) ) {
@@ -614,4 +632,232 @@ if ( ! function_exists( 'cbxpetition_decode_entities_array' ) ) {
 			return is_string( $v ) ? html_entity_decode( $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) : $v;
 		}, $arr );
 	}
+}
+
+if ( ! function_exists( 'cbxpetition_is_petition_expired' ) ) {
+	/**
+	 * Check if petition expired or not
+	 *
+	 * @param $petition_id
+	 *
+	 * @return bool
+	 * @since 2.0.16
+	 */
+	function cbxpetition_is_petition_expired( $petition_id ) {
+		$expire_date_value = get_post_meta( $petition_id, '_cbxpetition_expire_date', true );
+		$expire_date       = new \DateTime( $expire_date_value );
+		$now_date          = new \DateTime( 'now' );
+
+		if ( $expire_date_value == '' ) {
+			return true;
+		} elseif ( $expire_date < $now_date ) {
+			//expired
+			return true;
+		} else {
+			//not expired
+			return false;
+		}
+	}//end method cbxpetition_is_petition_expired
+}
+
+if ( ! function_exists( 'cbxpetition_outcomes' ) ) {
+	/**
+	 * Petition final results or outcomes
+	 *
+	 * @return mixed|null
+	 * @since 2.0.16
+	 */
+	function cbxpetition_outcomes() {
+		$outcomes = [
+			'pending'       => esc_html__( 'Pending', 'cbxpetition' ),
+			'won'           => esc_html__( 'Won', 'cbxpetition' ),
+			'partially_won' => esc_html__( 'Partially Won', 'cbxpetition' ),
+			'lost'          => esc_html__( 'Lost', 'cbxpetition' ),
+			'withdrawn'     => esc_html__( 'Withdrawn', 'cbxpetition' ),
+			'expired'       => esc_html__( 'Expired', 'cbxpetition' ),
+			'superseded'    => esc_html__( 'Superseded', 'cbxpetition' ),
+			'no_action'     => esc_html__( 'No Action', 'cbxpetition' ),
+			'unknown'       => esc_html__( 'Unknown', 'cbxpetition' ),
+		];
+
+		return apply_filters( 'cbxpetition_outcomes', $outcomes );
+	}//end method cbxpetition_outcomes
+}
+
+if ( ! function_exists( 'cbxpetition_outcome_meanings' ) ) {
+	/**
+	 * Petition final results or outcomes
+	 *
+	 * @return mixed|null
+	 * @since 2.0.16
+	 */
+	function cbxpetition_outcome_meanings() {
+		$outcome_meanings = [
+			'pending'       => esc_html__( 'No final outcome yet', 'cbxpetition' ),
+			'won'           => esc_html__( 'Petition achieved its intended goal', 'cbxpetition' ),
+			'partially_won' => esc_html__( 'Some or all major objectives were achieved partially', 'cbxpetition' ),
+			'lost'          => esc_html__( 'Petition failed to achieve its objective', 'cbxpetition' ),
+			'withdrawn'     => esc_html__( 'Organizer voluntarily withdrew the petition', 'cbxpetition' ),
+			'expired'       => esc_html__( 'Petition ended without reaching a meaningful outcome', 'cbxpetition' ),
+			'superseded'    => esc_html__( 'Petition was replaced by another petition or action', 'cbxpetition' ),
+			'no_action'     => esc_html__( 'Petition ended but no action was taken', 'cbxpetition' ),
+			'unknown'       => esc_html__( 'Outcome cannot currently be determined', 'cbxpetition' )
+		];
+
+		return apply_filters( 'cbxpetition_outcome_meanings', $outcome_meanings );
+	}//end method cbxpetition_outcome_meanings
+}
+
+
+if ( ! function_exists( 'cbxpetition_get_petition_outcome_details' ) ) {
+	/**
+	 * Get petition outcome details by petition id
+	 *
+	 * @param $petition_id
+	 *
+	 * @return string
+	 * @since 2.0.16
+	 */
+	function cbxpetition_get_petition_outcome_details( $petition_id ) {
+		$petition_id = absint( $petition_id );
+
+		if ( ! $petition_id ) {
+			return '';
+		}
+
+		$outcome_details = get_post_meta( $petition_id, '_cbxpetition_outcome_details', true );
+
+		return is_string( $outcome_details ) ? $outcome_details : '';
+	}//end method cbxpetition_get_petition_outcome_details
+}
+
+if ( ! function_exists( 'cbxpetition_get_petition_outcome' ) ) {
+	/**
+	 * Get petition outcome by petition id
+	 *
+	 * @param $petition_id
+	 *
+	 * @return string|void
+	 */
+	function cbxpetition_get_petition_outcome( $petition_id ) {
+		$petition_id       = absint( $petition_id );
+		$petition_outcomes = cbxpetition_outcomes();
+
+		if ( ! $petition_id ) {
+			//return $petition_outcomes['unknown'];
+			return 'unknown';
+		}
+
+		$petition_outcome = get_post_meta( $petition_id, '_cbxpetition_outcome', true );
+
+		if ( $petition_outcome === false || $petition_outcome == '' ) {
+			$petition_outcome = 'unknown';
+		}
+
+		if ( ! isset( $petition_outcomes[ $petition_outcome ] ) ) {
+			$petition_outcome = 'unknown';
+		}
+
+		return $petition_outcome;
+	}//end method cbxpetition_get_petition_outcome
+}
+
+if ( ! function_exists( 'cbxpetition_get_petition_outcome_meaning' ) ) {
+	/**
+	 * Get petition outcome meaning by petition id
+	 *
+	 * @param $petition_id
+	 *
+	 * @return string|void
+	 */
+	function cbxpetition_get_petition_outcome_meaning( $petition_id ) {
+		$petition_id      = absint( $petition_id );
+		$outcome_meanings = cbxpetition_outcome_meanings();
+
+		if ( ! $petition_id ) {
+			return $outcome_meanings['unknown'];
+		}
+
+		$outcome = get_post_meta( $petition_id, '_cbxpetition_outcome', true );
+
+		return $outcome_meanings[ $outcome ] ?? $outcome_meanings['unknown'];
+	}//end method cbxpetition_get_petition_outcome_meaning
+}
+
+if ( ! function_exists( 'cbxpetition_get_petition_outcome_title' ) ) {
+	/**
+	 * Get petition outcome meaning by key
+	 *
+	 * @param string $key
+	 *
+	 * @return string|void
+	 */
+	function cbxpetition_get_petition_outcome_title( $key = '' ) {
+		$outcome_meanings = cbxpetition_outcomes();
+
+		return $outcome_meanings[ $key ] ?? $outcome_meanings['unknown'];
+	}//end method cbxpetition_get_petition_outcome_meaning
+}
+
+if ( ! function_exists( 'cbxpetition_get_user_signature_count' ) ) {
+	/**
+	 * Get signature count for all petitions of a user
+	 *
+	 * @param $user_id
+	 *
+	 * @return int
+	 * @since 2.0.16
+	 */
+	function cbxpetition_get_user_signature_count( $user_id ) {
+		global $wpdb;
+
+		$user_id = absint( $user_id );
+
+		if ( ! $user_id ) {
+			return 0;
+		}
+
+		//phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		$signature_table = esc_sql( $wpdb->prefix . 'cbxpetition_signs' );
+
+		$sql = "
+    SELECT COUNT(*)
+    FROM {$signature_table} AS signatures
+    INNER JOIN {$wpdb->posts} AS posts
+        ON signatures.petition_id = posts.ID
+    WHERE posts.post_type = %s
+        AND posts.post_author = %d
+";
+
+
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				$sql,
+				'cbxpetition',
+				$user_id
+			)
+		);
+		//phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+	}//end method cbxpetition_get_user_signature_count
+}
+
+
+if ( ! function_exists( 'cbxpetition_current_user_can_create_post_type' ) ) {
+	/**
+	 * Check whether the current user can create a specific post type.
+	 *
+	 * @param string $post_type Custom post type name.
+	 *
+	 * @return bool
+	 * @since 2.0.6
+	 */
+	function cbxpetition_current_user_can_create_post_type( $post_type ) {
+		$post_type_object = get_post_type_object( $post_type );
+
+		if ( ! $post_type_object || empty( $post_type_object->cap->create_posts ) ) {
+			return false;
+		}
+
+		return current_user_can( $post_type_object->cap->create_posts );
+	}//end method cbxpetition_current_user_can_create_post_type
 }

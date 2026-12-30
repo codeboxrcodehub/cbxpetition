@@ -38,9 +38,12 @@ if ( ! class_exists( 'CBXPetitionNewSignUserAlertEmail', false ) ) :
 				'{signature_id}'              => '',
 				'{signature_count}'           => '',
 				'{signature_status}'          => '',
+				'{signature_status_slug}'     => '',
 				'{petition_letter}'           => '',
-				'{signature_activation_link}' => '',
-				'{signature_delete_link}'     => '',
+				'{signature_activation_link}' => '', //html link
+				'{signature_activation_url}'  => '', //plain text url
+				'{signature_delete_link}'     => '', //html link
+				'{signature_delete_url}'      => '', //plain text url
 				'{signature_link}'            => '',
 			];
 
@@ -171,15 +174,16 @@ if ( ! class_exists( 'CBXPetitionNewSignUserAlertEmail', false ) ) :
 				if ( $log_id > 0 ) {
 					$signature_url = $petition_url . '#cbxpetition_signature_item_' . absint( $log_id );
 					/* translators: %s: signature link  */
-					$signature_link = sprintf( wp_kses( __( '<a href="%s">View your signature on the petition page</a>', 'cbxpetition' ), [ 'a' => [ 'href' => [] ] ] ), $signature_url );
+					$signature_link .= sprintf( wp_kses( __( '<a href="%s">View your signature on the petition page</a>', 'cbxpetition' ), [ 'a' => [ 'href' => [] ] ] ), $signature_url );
 				}
 				$this->placeholders['{signature_url}']  = $signature_url;
 				$this->placeholders['{signature_link}'] = $signature_link;
 
 				//signature related
-				$activation_link = '';
+				$signature_activation_link = '';
+				$signature_activation_url  = '';
 				if ( $log_data['activation'] != null ) {
-					$activation_link = add_query_arg(
+					$signature_activation_url = add_query_arg(
 						[
 							'cbxpetitionsign_verification' => $log_data['activation'],
 						],
@@ -187,16 +191,16 @@ if ( ! class_exists( 'CBXPetitionNewSignUserAlertEmail', false ) ) :
 					);
 
 					/* translators: %s: activation link  */
-					$activation_link = sprintf( wp_kses( __( 'To confirm your signature request, please verify your email address by <a href="%s">clicking this url.</a>', 'cbxpetition' ),
-						[ 'a' => [ 'href' => [] ] ] ), $activation_link );
+					$signature_activation_link .= sprintf( wp_kses( __( 'To confirm your signature request, please verify your email address by <a href="%s">clicking this url.</a>', 'cbxpetition' ),
+						[ 'a' => [ 'href' => [] ] ] ), $signature_activation_url );
 
 				}
 
 				// Generate delete link
-				$delete_link = '';
-				$delete_url  = '';
+				$signature_delete_link = '';
+				$signature_delete_url  = '';
 				if ( isset( $log_data['delete_token'] ) && $log_data['delete_token'] != null && $log_data['delete_token'] != '' ) {
-					$delete_url = add_query_arg(
+					$signature_delete_url = add_query_arg(
 						[
 							'cbxpetitionsign_delete' => $log_data['delete_token'],
 						],
@@ -204,22 +208,25 @@ if ( ! class_exists( 'CBXPetitionNewSignUserAlertEmail', false ) ) :
 					);
 
 					/* translators: %s: delete link  */
-					$delete_link = sprintf( wp_kses( __( 'If you wish to remove your signature, you can <a href="%s">click here to delete it</a>.', 'cbxpetition' ), [ 'a' => [ 'href' => [] ] ] ),
-						$delete_url );
+					$signature_delete_link .= sprintf( wp_kses( __( 'If you wish to remove your signature, you can <a href="%s">click here to delete it</a>.', 'cbxpetition' ), [ 'a' => [ 'href' => [] ] ] ),
+						$signature_delete_url );
 				}
 
-				$this->placeholders['{delete_url}'] = $delete_url;
 
-				$this->placeholders['{signature_first_name}'] = $log_data['f_name'];
-				$this->placeholders['{signature_last_name}']  = $log_data['l_name'];
-				$this->placeholders['{signature_email}']      = $log_data['email'];
-				$this->placeholders['{signature_comment}']    = $log_data['comment'];
-				$this->placeholders['{signature_id}']         = $log_id;
-				$this->placeholders['{signature_status}']     = $sign_status[ $log_data['state'] ] ?? '';
+
+				$this->placeholders['{signature_first_name}']  = $log_data['f_name'];
+				$this->placeholders['{signature_last_name}']   = $log_data['l_name'];
+				$this->placeholders['{signature_email}']       = $log_data['email'];
+				$this->placeholders['{signature_comment}']     = $log_data['comment'];
+				$this->placeholders['{signature_id}']          = $log_id;
+				$this->placeholders['{signature_status}']      = $sign_status[ $log_data['state'] ] ?? '';
+				$this->placeholders['{signature_status_slug}'] = $log_data['state'];
 
 				//signature and user scope related
-				$this->placeholders['{signature_activation_link}'] = $activation_link;
-				$this->placeholders['{signature_delete_link}']     = $delete_link;
+				$this->placeholders['{signature_activation_link}'] = $signature_activation_link;
+				$this->placeholders['{signature_activation_url}']  = $signature_activation_url;
+				$this->placeholders['{signature_delete_link}']     = $signature_delete_link;
+				$this->placeholders['{signature_delete_url}']      = $signature_delete_url;
 
 				$this->placeholders['{email_heading}'] = $this->get_default_heading();
 

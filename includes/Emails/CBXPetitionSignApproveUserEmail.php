@@ -38,6 +38,7 @@ if ( ! class_exists( 'CBXPetitionSignApproveUserEmail', false ) ) :
 				'{signature_id}'          => '',
 				'{signature_count}'       => '',
 				'{signature_status}'      => '',
+				'{signature_status_slug}' => '',
 				'{signature_delete_link}' => '',
 				'{signature_link}'        => ''
 			];
@@ -175,12 +176,13 @@ if ( ! class_exists( 'CBXPetitionSignApproveUserEmail', false ) ) :
 				$this->placeholders['{signature_link}'] = $signature_link;
 
 				//signature related
-				$this->placeholders['{signature_first_name}'] = $log_data['f_name'];
-				$this->placeholders['{signature_last_name}']  = $log_data['l_name'];
-				$this->placeholders['{signature_email}']      = $log_data['email'];
-				$this->placeholders['{signature_comment}']    = $log_data['comment'];
-				$this->placeholders['{signature_id}']         = $log_id;
-				$this->placeholders['{signature_status}']     = $sign_status[ $log_data['state'] ] ?? '';
+				$this->placeholders['{signature_first_name}']  = $log_data['f_name'];
+				$this->placeholders['{signature_last_name}']   = $log_data['l_name'];
+				$this->placeholders['{signature_email}']       = $log_data['email'];
+				$this->placeholders['{signature_comment}']     = $log_data['comment'];
+				$this->placeholders['{signature_id}']          = $log_id;
+				$this->placeholders['{signature_status}']      = $sign_status[ $log_data['state'] ] ?? '';
+				$this->placeholders['{signature_status_slug}'] = $log_data['state'];
 
 				$this->placeholders['{email_heading}'] = $this->get_default_heading();
 

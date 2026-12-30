@@ -154,7 +154,7 @@
 
                         $petition_photos.find('.petition_photo.petition_photo_preview:last-child').removeClass('petition_photo_preview').css(
                             {'background-image': 'url("' + data.thumb_url + '")'}
-                        ).append('<span class="petition_photo_delete" style="text-align: center;"><a data-file="' + data.name + '" class="button primary petition_photo_delete_button" href="#">' + cbxpetition_admin_js_vars.delete_dialog.delete + '</a></span>');
+                        ).append('<span class="petition_photo_delete" style="text-align: center;"><a data-file="' + data.name + '" class="button error outline petition_photo_delete_button" href="#">' + cbxpetition_admin_js_vars.photo.delete_button + '</a></span>');
 
                         new AWN().success(data.msg);
                     }
@@ -597,6 +597,15 @@
         $('.button.tagadd').addClass('button outline secondary');
         $('.edit-slug.button.button-small').addClass('button outline secondary small');
         $('#remove-post-thumbnail').addClass('button outline error');
+
+        $('.cbxpetition_dashboard_edit_field_wrapper').on('click', '.cbxpetition_dashboard_field_info_trigger',function (e) {
+           e.preventDefault();
+
+           var $this = $(this);
+
+           $this.closest('.cbxpetition_dashboard_edit_field_wrapper').find('.cbxpetition_dashboard_field_info_output').toggle();
+
+        });
     });//end dom ready
 
 })(jQuery);

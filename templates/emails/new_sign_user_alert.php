@@ -71,7 +71,8 @@ do_action( 'cbxpetition_email_header', $email_heading, $email ); ?>
 
                 <tr>
                     <td class="form-label"><?php echo esc_html__( 'Signature Status:', 'cbxpetition' ); ?></td>
-                    <td class="form-value">{signature_status}</td>
+                    <td class="form-value"><span
+                                class="component_status_{signature_status_slug}">{signature_status}</span></td>
                 </tr>
             </table>
         </div>
@@ -81,38 +82,44 @@ do_action( 'cbxpetition_email_header', $email_heading, $email ); ?>
         <?php endif; ?> -->
 
         <?php if ( $show_activation ): ?>
-            <h2><?php esc_html_e( 'Important: Confirm Your Signature', 'cbxpetition' ); ?></h2>
-            <p class="message"
-               style="margin-bottom:0;"><?php esc_html_e( 'Once verified, your signature will be counted.', 'cbxpetition' ); ?></p>
-            <p class="message"><?php echo '{signature_activation_link}'; ?></p>
-            <h2><?php echo esc_html__( 'Thank you.', 'cbxpetition' ); ?></h2>
+            <div class="content-section">
+                <h2><?php esc_html_e( 'Important: Confirm Your Signature', 'cbxpetition' ); ?></h2>
+                <div class="divider"></div>
+                <p class="message">
+                    <?php esc_html_e( 'Once verified, your signature will be counted.', 'cbxpetition' ); ?>
+                    <?php esc_html_e( 'To confirm your signature request, please verify your email address by.', 'cbxpetition' ); ?>
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td class="button-center">
+                            <a href="{signature_activation_url}" class="button"><?php esc_html_e('Verify','cbxpetition'); ?></a>
+                            <?php if ( isset( $data['delete_token'] ) && $data['delete_token'] != '' ): ?>
+                                <a href="{signature_delete_url}" class="button button-secondary"><?php esc_html_e('Delete Signature','cbxpetition'); ?></a>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        <?php else: ?>
+            <div class="content-section">
+                <h2 class="heading"><?php esc_html_e( 'Next Steps: Manage Your Signature', 'cbxpetition' ); ?></h2>
+                <div class="divider"></div>
+                <p class="message">
+                    <?php echo esc_html__( 'Want to make an even bigger impact? Share this petition with your friends and network.', 'cbxpetition' ); ?>
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td class="button-center">
+                            <a href="{signature_url}" class="button"><?php esc_html_e('View Signature','cbxpetition'); ?></a>
+                            <?php if ( isset( $data['delete_token'] ) && $data['delete_token'] != '' ): ?>
+                            <a href="{signature_delete_url}" class="button button-secondary"><?php esc_html_e('Delete Signature','cbxpetition'); ?></a>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                </table>
+            </div>
         <?php endif; ?>
-
-
-        <h2><?php esc_html_e( 'Manage Your Signature', 'cbxpetition' ); ?></h2>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-            <tbody>
-            <tr>
-                <td class="button-center">
-                    <?php if ( isset( $data['id'] ) && $data['id'] > 0 ): ?>
-                        <a href="{signature_url}" class="button">View Signature</a>
-                    <?php endif; ?>
-                    <?php if ( isset( $data['delete_token'] ) && $data['delete_token'] != '' ): ?>
-                        <a href="{delete_url}" class="button button-secondary">Delete Signature</a>
-                    <?php endif; ?>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-
-        <p class="message" style="margin-top:25px;">
-            <?php echo esc_html__( 'Want to make an even bigger impact? Share this petition with your friends and network.', 'cbxpetition' ); ?>
-        </p>
-        <p class="message">
-            <?php echo esc_html__( 'Thank you for your support! Stay tuned for updates.', 'cbxpetition' ); ?>
-        </p>
     </div>
-
 <?php
 /**
  * Show user-defined additional content - this is set in each email's settings.

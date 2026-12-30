@@ -64,8 +64,8 @@
     }
   }
 }*/
-#cbxpetition_dashboard_tab_wrap{
-  #cbxpetition_dashboard_tabs{
+#cbxpetition_dashboard_tab_wrap {
+  #cbxpetition_dashboard_tabs {
 
   }
 
@@ -89,22 +89,42 @@
   /*.mce-tinymce.mce-container.mce-panel {
     margin-top: 10px;
   }*/
+
+  .cbxpetition_dashboard_edit_field_wrapper {
+    display: flex !important;
+    flex-wrap: wrap !important;
+
+    .cbxpetition_dashboard_edit_field{
+      flex: 1 1 0;
+    }
+    .cbxpetition_dashboard_field_info_trigger{
+      flex: 0 0 auto;
+      margin-left: 10px;
+    }
+    .cbxpetition_dashboard_field_info_output{
+      display: none;
+      flex: 0 0 100%;
+      margin-top: 10px;
+    }
+  }
 }
 
 
 .cbxpetition_dashboard_edit_field {
-  width: 100%;
+  width: 100% !important;
 
   &[type="text"], &[type="textarea"], &[type="number"], &[type="email"], &[type="url"] {
-    padding: 3px 10px;
-    font-size: 14px;
-    line-height: 1.5;
+    padding: 3px 10px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
     width: 100% !important;
   }
 
   &.error {
     border: 1px solid red !important;
   }
+
+
 }
 
 
@@ -126,7 +146,7 @@
   }
 }
 
-#cbxpetition_dashboard_content_intro, #cbxpetition_dashboard_content_photo, #cbxpetition_dashboard_content_video {
+#cbxpetition_dashboard_content_intro, #cbxpetition_dashboard_content_photo, #cbxpetition_dashboard_content_video, #cbxpetition_dashboard_content_outcome {
   width: 100%;
   max-width: 500px;
 }
@@ -337,7 +357,6 @@
 }*/
 
 
-
 //Recipients
 .cbxpetition_add_recipient {
   margin-left: 30px !important;
@@ -403,7 +422,7 @@
     margin-bottom: 5px;
     padding: 5px;
 
-    &:hover{
+    &:hover {
       text-decoration: none;
       box-shadow: none;
     }
@@ -440,9 +459,10 @@
 }
 */
 
-#petition_photos_wrapper{
+#petition_photos_wrapper {
   margin-bottom: 20px;
-  .file-delete{
+
+  .file-delete {
     display: block !important;
     width: 15px !important;
     height: 15px !important;
@@ -450,18 +470,19 @@
     background-color: #fff !important;
     background-size: cover !important;
     padding: 0 !important;
-    i{
+
+    i {
       display: none !important;
     }
   }
 
-  .cbxpetition_fields_heading{
-    a{
+  .cbxpetition_fields_heading {
+    a {
       margin-left: 20px;
     }
   }
 
-  #petition_photo_uploader{
+  #petition_photo_uploader {
     display: flex;
     justify-content: center;
     justify-items: center;
@@ -470,16 +491,16 @@
     padding: 30px;
     margin-bottom: 20px;
 
-    &.active{
+    &.active {
       border: 1px solid var(--color-primary);
       background-color: var(--color-lightGrey)
     }
 
-    span.petition_photo_uploader_text{
+    span.petition_photo_uploader_text {
       position: relative;
       cursor: pointer;
 
-      #petition_photo_upload{
+      #petition_photo_upload {
         position: absolute;
         top: 0;
         right: 0;
@@ -492,13 +513,13 @@
     }
   }
 
-  #petition_photos{
+  #petition_photos {
     position: relative;
     display: flex;
     flex-wrap: wrap;
 
 
-    .petition_photo{
+    .petition_photo {
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
@@ -513,19 +534,19 @@
       display: flex;
       flex-direction: column;
 
-      &:first-child{
+      &:first-child {
         margin-left: 0;
       }
 
-      &:last-child{
+      &:last-child {
         margin-right: 0;
       }
 
-      &.petition_photo_preview{
+      &.petition_photo_preview {
         border: 1px dotted var(--color-grey);
       }
 
-      .petition_photo_delete{
+      .petition_photo_delete {
         margin-top: auto;
         padding-bottom: 20px;
       }
@@ -533,14 +554,14 @@
   }
 }
 
-#petition_banner_wrapper{
-  .cbxpetition_fields_heading{
-    a{
+#petition_banner_wrapper {
+  .cbxpetition_fields_heading {
+    a {
       margin-left: 20px;
     }
   }
 
-  .file-delete{
+  .file-delete {
     display: block !important;
     width: 15px !important;
     height: 15px !important;
@@ -548,12 +569,13 @@
     background-color: #fff !important;
     background-size: cover !important;
     padding: 0 !important;
-    i{
+
+    i {
       display: none !important;
     }
   }
 
-  #petition_banner_uploader{
+  #petition_banner_uploader {
     //display: flex;
     //justify-content: center;
     //justify-items: center;
@@ -567,18 +589,18 @@
 
     background-color: #e5e5f7;
     opacity: 0.8;
-    background-image:  repeating-linear-gradient(45deg, #d7d8e5 25%, transparent 25%, transparent 75%, #d7d8e5 75%, #d7d8e5), repeating-linear-gradient(45deg, #d7d8e5 25%, #e5e5f7 25%, #e5e5f7 75%, #d7d8e5 75%, #d7d8e5);
+    background-image: repeating-linear-gradient(45deg, #d7d8e5 25%, transparent 25%, transparent 75%, #d7d8e5 75%, #d7d8e5), repeating-linear-gradient(45deg, #d7d8e5 25%, #e5e5f7 25%, #e5e5f7 75%, #d7d8e5 75%, #d7d8e5);
     background-position: 0 0, 10px 10px;
     background-size: 20px 20px;
 
     position: relative;
 
-    &.active{
+    &.active {
       //border: 1px solid var(--color-primary);
       //background-color: var(--color-lightGrey)
     }
 
-    span.petition_banner_uploader_text{
+    span.petition_banner_uploader_text {
       position: relative;
       display: block;
       cursor: pointer;
@@ -588,7 +610,7 @@
       margin-top: 90px;
 
 
-      #petition_banner_upload{
+      #petition_banner_upload {
         position: absolute;
         top: 0;
         right: 0;
@@ -601,7 +623,7 @@
       }
     }
 
-    .petition_banner_delete{
+    .petition_banner_delete {
       display: none;
       //position: absolute;
       //bottom: 50px;
@@ -612,7 +634,7 @@
       margin-top: 90px;
     }
 
-    &.petition_banner_preview{
+    &.petition_banner_preview {
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
@@ -620,12 +642,12 @@
       opacity: 0.8;
       background-color: transparent;
 
-      .petition_banner_uploader_text{
+      .petition_banner_uploader_text {
         display: none;
       }
     }
 
-    &.petition_banner_exists{
+    &.petition_banner_exists {
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
@@ -633,11 +655,11 @@
       opacity: 1;
       background-color: transparent;
 
-      .petition_banner_uploader_text{
+      .petition_banner_uploader_text {
         display: none;
       }
 
-      .petition_banner_delete{
+      .petition_banner_delete {
         display: block;
       }
     }
@@ -679,7 +701,9 @@
 }
 
 //petition listing
-.column-signature_target_value{}
-.column-signature_received_value{
+.column-signature_target_value {
+}
+
+.column-signature_received_value {
 
 }

@@ -70,7 +70,9 @@ class PetitionHelper {
                           PRIMARY KEY (id),
 						  KEY state (state),
                           KEY email (email),
-                          KEY add_by (add_by)
+                          KEY add_by (add_by),
+                          KEY mod_by (mod_by)
+                          KEY petition_id (petition_id)
                         ) $charset_collate; ";
 
 		dbDelta( [ $signature_table_sql ] );
@@ -114,10 +116,10 @@ class PetitionHelper {
 	/**
 	 * Create a page and store the ID in an option.
 	 *
-	 * @param  string  $key
-	 * @param  string  $slug
-	 * @param  string  $page_title
-	 * @param  string  $page_content
+	 * @param string $key
+	 * @param string $slug
+	 * @param string $page_title
+	 * @param string $page_content
 	 *
 	 * @return int|string|WP_Error|null
 	 */
@@ -404,7 +406,7 @@ class PetitionHelper {
 	/**
 	 * Get user display name
 	 *
-	 * @param  null  $user_id
+	 * @param null $user_id
 	 *
 	 * @return string
 	 * @since 1.0.0
@@ -453,8 +455,8 @@ class PetitionHelper {
 	}//end method userDisplayNameAlt
 
 	/**
-	 * @param  int  $petition_id
-	 * @param  int  $user_id
+	 * @param int $petition_id
+	 * @param int $user_id
 	 *
 	 * @return bool
 	 * @since 1.0.0
@@ -486,8 +488,8 @@ class PetitionHelper {
 	/**
 	 * Is petition signe by guest user by email
 	 *
-	 * @param  int  $petition_id
-	 * @param  string  $email
+	 * @param int $petition_id
+	 * @param string $email
 	 *
 	 * @return bool
 	 * @since 1.0.0
@@ -619,7 +621,7 @@ class PetitionHelper {
 	/**
 	 * Return petition sign state value corresponding key
 	 *
-	 * @param  string  $state_key
+	 * @param string $state_key
 	 *
 	 * @return mixed|string
 	 * @since 1.0.0
@@ -672,14 +674,14 @@ class PetitionHelper {
 	/**
 	 * Get petition sign Data
 	 *
-	 * @param  string  $search
-	 * @param  int  $petition_id
-	 * @param  int  $user_id
-	 * @param  string  $state
-	 * @param  string  $order
-	 * @param  string  $order_by
-	 * @param  int  $per_page
-	 * @param  int  $page
+	 * @param string $search
+	 * @param int $petition_id
+	 * @param int $user_id
+	 * @param string $state
+	 * @param string $order
+	 * @param string $order_by
+	 * @param int $per_page
+	 * @param int $page
 	 *
 	 * @return array|null|object
 	 * @since 1.0.0
@@ -752,12 +754,12 @@ class PetitionHelper {
 	/**
 	 * Get total petition sign data count
 	 *
-	 * @param  string  $search
-	 * @param  int  $petition_id
-	 * @param  int  $user_id
-	 * @param  string  $state
-	 * @param  int  $per_page
-	 * @param  int  $page
+	 * @param string $search
+	 * @param int $petition_id
+	 * @param int $user_id
+	 * @param string $state
+	 * @param int $per_page
+	 * @param int $page
 	 *
 	 * @return null|string
 	 * @since 1.0.0
@@ -808,7 +810,7 @@ class PetitionHelper {
 	/**
 	 * Get Expired petitions
 	 *
-	 * @param  int  $per_page
+	 * @param int $per_page
 	 *
 	 * @return int[]|\WP_Post[]
 	 * @since 1.0.0
@@ -840,7 +842,7 @@ class PetitionHelper {
 	/**
 	 * petitions that are recently completed
 	 *
-	 * @param  int  $per_page
+	 * @param int $per_page
 	 *
 	 * @return int[]|\WP_Post[]
 	 * @since 1.0.0
@@ -889,7 +891,7 @@ class PetitionHelper {
 	/**
 	 * get single petition expire date
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return string
 	 * @since 1.0.0
@@ -909,7 +911,7 @@ class PetitionHelper {
 	/**
 	 * get single petition media info data arr
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return array|mixed
 	 * @since 1.0.0
@@ -928,7 +930,7 @@ class PetitionHelper {
 	/**
 	 * get single petition banner image
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return mixed|string
 	 * @since 1.0.0
@@ -952,7 +954,7 @@ class PetitionHelper {
 	/**
 	 * get single petition signature target
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return int|mixed|string
 	 * @since 1.0.0
@@ -972,7 +974,7 @@ class PetitionHelper {
 	/**
 	 * get single petition video info
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return array
 	 * @since 1.0.0
@@ -998,7 +1000,7 @@ class PetitionHelper {
 	/**
 	 * get single petition photos
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return array
 	 * @since 1.0.0
@@ -1025,7 +1027,7 @@ class PetitionHelper {
 	/**
 	 * get single petition letter info
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return array|mixed
 	 * @since 1.0.0
@@ -1044,7 +1046,7 @@ class PetitionHelper {
 	/**
 	 * get single petition letter
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return mixed|string
 	 * @since 1.0.0
@@ -1069,7 +1071,7 @@ class PetitionHelper {
 	/**
 	 * get single petition recipients
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return array
 	 * @since 1.0.0
@@ -1090,7 +1092,7 @@ class PetitionHelper {
 	/**
 	 * get single petition signature count
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return int
 	 * @since 1.0.0
@@ -1111,13 +1113,29 @@ class PetitionHelper {
 			$signature_count = $wpdb->get_var( " $sql_select WHERE  $where_sql" );
 		}
 
-		return intval( $signature_count );
+		return absint( $signature_count );
 	}//end method petitionSignatureCount
+
+	/**
+	 * All petition total signature
+	 *
+	 * @return int
+	 * @since 2.0.16
+	 */
+	public static function petitionTotalSignature() {
+		global $wpdb;
+		$signature_table = $wpdb->prefix . 'cbxpetition_signs';
+
+		$sql_select = "SELECT COUNT(*) FROM $signature_table as signs";
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		return absint( $wpdb->get_var( " $sql_select WHERE  1" ) );
+	}//end method petitionTotalSignature
 
 	/**
 	 * get single petition signature count ratio
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @return int
 	 * @since 1.0.0
@@ -1167,9 +1185,9 @@ class PetitionHelper {
 	/**
 	 * Get the user roles for voting purpose
 	 *
-	 * @param  bool  $plain
-	 * @param  bool  $include_guest
-	 * @param  array  $ignore
+	 * @param bool $plain
+	 * @param bool $include_guest
+	 * @param array $ignore
 	 *
 	 * @return array
 	 * @since 1.0.0
@@ -1218,9 +1236,9 @@ class PetitionHelper {
 	}//end method user_roles
 
 	/**
-	 * count user petition post
+	 * User's total petition post count
 	 *
-	 * @param  int  $user_id
+	 * @param int $user_id
 	 *
 	 * @return int
 	 * @since 1.0.0
@@ -1249,7 +1267,7 @@ class PetitionHelper {
 	 * JPS 20170330
 	 * Wraps paginate_links data in Twitter bootstrap pagination component
 	 *
-	 * @param  array  $args  {
+	 * @param array $args {
 	 *                         Optional. {@see 'paginate_links'} for native argument list.
 	 *
 	 * @type string $nav_class classes for <nav> element. Default empty.
@@ -1525,7 +1543,7 @@ class PetitionHelper {
 	/**
 	 * delete uploaded photos of the petition
 	 *
-	 * @param  int  $petition_id
+	 * @param int $petition_id
 	 *
 	 * @since 1.0.0
 	 */
@@ -1556,12 +1574,88 @@ class PetitionHelper {
 	}//end method deletePetitionPhotosFolder
 
 	/**
+	 * Check and create CBX Petition upload directories.
+	 *
+	 * @param string $dir_part Optional subdirectory to create.
+	 *
+	 * @return array Directory information.
+	 */
+	public static function checkUploadDir( $dir_part = '' ) {
+		$upload_dir = wp_upload_dir();
+
+		$upload_dir_basedir = $upload_dir['basedir'];
+		$upload_dir_baseurl = $upload_dir['baseurl'];
+
+		$base_dir = trailingslashit( $upload_dir_basedir ) . 'cbxpetition/';
+		$base_url = trailingslashit( $upload_dir_baseurl ) . 'cbxpetition/';
+
+		$temp_dir = $base_dir . 'temp/';
+		$temp_url = $base_url . 'temp/';
+
+		$dir_info = array(
+			'upload_dir_basedir' => $upload_dir_basedir,
+			'upload_dir_baseurl' => $upload_dir_baseurl,
+
+			'cbxpetition_base_dir' => $base_dir,
+			'cbxpetition_base_url' => $base_url,
+
+			'cbxpetition_temp_dir' => $temp_dir,
+			'cbxpetition_temp_url' => $temp_url,
+
+			'folder_exists' => 0,
+		);
+
+		/*
+		 * Check the CBX Petition temp directory.
+		 */
+		if ( ! is_dir( $temp_dir ) ) {
+			$created = wp_mkdir_p( $temp_dir );
+
+			if ( ! $created ) {
+				return apply_filters( 'cbxpetition_dir_info', $dir_info );
+			}
+		}
+
+		$dir_info['folder_exists'] = 1;
+
+		/*
+		 * Create requested partial directory.
+		 */
+		if ( '' !== $dir_part ) {
+			$dir_part = trim( $dir_part, '/' );
+
+			if ( '' !== $dir_part ) {
+				$dir_part_base_dir = trailingslashit( $base_dir ) . $dir_part;
+				$dir_part_base_url = trailingslashit( $base_url ) . $dir_part;
+
+				if ( ! is_dir( $dir_part_base_dir ) ) {
+					$dir_part_created = wp_mkdir_p( $dir_part_base_dir );
+				} else {
+					$dir_part_created = true;
+				}
+
+				if ( $dir_part_created ) {
+					$dir_info['dir_part_base_dir'] = $dir_part_base_dir;
+					$dir_info['dir_part_base_url'] = $dir_part_base_url;
+				}
+			}
+		}
+
+		/**
+		 * Filter CBX Petition directory information.
+		 *
+		 * @param array $dir_info Directory information.
+		 */
+		return apply_filters( 'cbxpetition_dir_info', $dir_info );
+	}//end method checkUploadDir
+
+	/**
 	 * make cbxpetition folder in uploads directory if not exist, return path info
 	 *
 	 * @return mixed|void
 	 * @since 1.0.0
 	 */
-	public static function checkUploadDir( $dir_part = '' ) {
+	public static function checkUploadDirBack( $dir_part = '' ) {
 		$upload_dir = wp_upload_dir();
 
 		//wordpress core base dir and url
@@ -1632,7 +1726,7 @@ class PetitionHelper {
 
 
 		return apply_filters( 'cbxpetition_dir_info', $dir_info );
-	}//end method checkUploadDir
+	}//end method checkUploadDirBack
 
 	/**
 	 * acceptable image ext
@@ -1718,7 +1812,7 @@ class PetitionHelper {
 	/**
 	 * Setup a post object and store the original loop item so we can reset it later
 	 *
-	 * @param  obj  $post_to_setup  The post that we want to use from our custom loop
+	 * @param obj $post_to_setup The post that we want to use from our custom loop
 	 *
 	 * @since 1.0.0
 	 */
@@ -1796,7 +1890,7 @@ class PetitionHelper {
 	/**
 	 * Add utm params to any url
 	 *
-	 * @param  string  $url
+	 * @param string $url
 	 *
 	 * @return string
 	 * @since 1.0.0
@@ -2055,11 +2149,12 @@ class PetitionHelper {
 					'label'    => esc_html__( 'Auto Integration Before Content', 'cbxpetition' ),
 					'desc'     => esc_html__( 'Which shortcode/blocks will be added before content', 'cbxpetition' ),
 					'type'     => 'multicheck',
-					'default'  => [ 'cbxpetition_banner', 'cbxpetition_stat' ],
+					'default'  => [ 'cbxpetition_banner', 'cbxpetition_stat', 'cbxpetition_outcome' ],
 					'options'  => apply_filters( 'cbxpetition_auto_integration_before',
 						[
 							'cbxpetition_banner'     => esc_html__( 'Banner', 'cbxpetition' ),
 							'cbxpetition_stat'       => esc_html__( 'Statistics', 'cbxpetition' ),
+							'cbxpetition_outcome'    => esc_html__( 'Outcome', 'cbxpetition' ),
 							'cbxpetition_video'      => esc_html__( 'Video', 'cbxpetition' ),
 							'cbxpetition_photos'     => esc_html__( 'Photos', 'cbxpetition' ),
 							'cbxpetition_letter'     => esc_html__( 'Letter', 'cbxpetition' ),
@@ -2085,6 +2180,7 @@ class PetitionHelper {
 						[
 							'cbxpetition_banner'     => esc_html__( 'Banner', 'cbxpetition' ),
 							'cbxpetition_stat'       => esc_html__( 'Statistics', 'cbxpetition' ),
+							'cbxpetition_outcome'    => esc_html__( 'Outcome', 'cbxpetition' ),
 							'cbxpetition_video'      => esc_html__( 'Video', 'cbxpetition' ),
 							'cbxpetition_photos'     => esc_html__( 'Photos', 'cbxpetition' ),
 							'cbxpetition_letter'     => esc_html__( 'Letter', 'cbxpetition' ),
@@ -2414,6 +2510,10 @@ class PetitionHelper {
 				'selectedCount' => esc_attr__( 'files selected', 'cbxpetition' )
 			],
 			'select_recipients' => esc_html__( 'Please select recipients first', 'cbxpetition' ),
+			'readmore'          => [
+				'moreLink' => '<a class="cbxpetition_button secondary outline button_readmore button_readmore_open small" href="#">' . esc_html__( 'Read More', 'cbxpetition' ) . '</a>',
+				'lessLink' => '<a class="cbxpetition_button secondary outline button_readmore button_readmore_close small" href="#">' . esc_html__( 'Close', 'cbxpetition' ) . '</a>',
+			],
 		];
 
 		return apply_filters( 'cbxpetition_global_translation', $global_translation );
@@ -2427,7 +2527,7 @@ class PetitionHelper {
 	 * example for how to use the function within a theme. If this were
 	 * to be within a class, then the prefix would not be necessary.
 	 *
-	 * @param  int  $id  The ID of the post to check
+	 * @param int $id The ID of the post to check
 	 *
 	 * @return   bool          True if the post exists; otherwise, false.
 	 * @since    1.0.0
@@ -2811,7 +2911,6 @@ class PetitionHelper {
 	 * Create default categories
 	 *
 	 * @return void
-	 *
 	 * @since 2.0.3
 	 */
 	public static function create_default_categories() {
@@ -2884,7 +2983,7 @@ class PetitionHelper {
 	/**
 	 * Check if any array is associtive or has index based
 	 *
-	 * @param  array  $array
+	 * @param array $array
 	 *
 	 * @return bool
 	 */
@@ -2899,7 +2998,7 @@ class PetitionHelper {
 	/**
 	 * Convert non associative array into associative array
 	 *
-	 * @param  array  $options
+	 * @param array $options
 	 *
 	 * @return array
 	 */
@@ -2916,19 +3015,45 @@ class PetitionHelper {
 	 * @param $petition_id
 	 *
 	 * @return bool
+	 * @since 2.0.16
 	 */
 	public static function is_petition_expired( $petition_id ) {
-		$expire_date = get_post_meta( $petition_id, '_cbxpetition_expire_date', true );
+		return cbxpetition_is_petition_expired( $petition_id );
+	}//end method is_petition_expired
 
-		if ( $expire_date == '' ) {
-			return true;
-		} elseif ( $expire_date < $now_date ) {
-			//expired
-			return true;
-		} else {
-			//not expired
-			return false;
-		}
+	/**
+	 * Get petition outcome by petition id
+	 *
+	 * @param $petition_id
+	 *
+	 * @return string|null
+	 * @since 2.0.16
+	 */
+	public static function get_petition_outcome( $petition_id ) {
+		return cbxpetition_get_petition_outcome( $petition_id );
+	}//end method get_petition_outcome
 
-	}
+	/**
+	 * Get petition outcome meaning by petition id
+	 *
+	 * @param $petition_id
+	 *
+	 * @return string|null
+	 * @since 2.0.16
+	 */
+	public static function get_petition_outcome_meaning( $petition_id ) {
+		return cbxpetition_get_petition_outcome_meaning( $petition_id );
+	}//end method get_petition_outcome_meaning
+
+	/**
+	 * Get signature count for all petitions of a user
+	 *
+	 * @param $user_id
+	 *
+	 * @return int
+	 * @since 2.0.16
+	 */
+	public static function user_signature_count( $user_id ) {
+		return cbxpetition_get_user_signature_count( $user_id );
+	}//end method user_signature_count
 }//end class PetitionHelper

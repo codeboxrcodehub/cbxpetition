@@ -1,27 +1,7 @@
 (function ($) {
     'use strict';
 
-    function htmlspecialchars_decode(string, quoteStyle) { // eslint-disable-line camelcase
-        //       discuss at: https://locutus.io/php/htmlspecialchars_decode/
-        //      original by: Mirek Slugen
-        //      improved by: Kevin van Zonneveld (https://kvz.io)
-        //      bugfixed by: Mateusz "loonquawl" Zalega
-        //      bugfixed by: Onno Marsman (https://twitter.com/onnomarsman)
-        //      bugfixed by: Brett Zamir (https://brett-zamir.me)
-        //      bugfixed by: Brett Zamir (https://brett-zamir.me)
-        //         input by: ReverseSyntax
-        //         input by: Slawomir Kaniecki
-        //         input by: Scott Cariss
-        //         input by: Francois
-        //         input by: Ratheous
-        //         input by: Mailfaker (https://www.weedem.fr/)
-        //       revised by: Kevin van Zonneveld (https://kvz.io)
-        // reimplemented by: Brett Zamir (https://brett-zamir.me)
-        //        example 1: htmlspecialchars_decode("<p>this -&gt; &quot;</p>", 'ENT_NOQUOTES')
-        //        returns 1: '<p>this -> &quot;</p>'
-        //        example 2: htmlspecialchars_decode("&amp;quot;")
-        //        returns 2: '&quot;'
-
+    function cbxpetition_htmlspecialchars_decode(string, quoteStyle) {
         var optTemp  = 0;
         var i        = 0;
         var noquotes = false;
@@ -73,6 +53,71 @@
 
         return string;
     }
+
+    function cbxpetition_wp_unslash(value) {
+        if (typeof value === 'string') {
+            return value.replace(/\\(.)/gs, '$1');
+        }
+
+        if (Array.isArray(value)) {
+            return value.map(cbxpetition_wp_unslash);
+        }
+
+        if (value !== null && typeof value === 'object') {
+            return Object.fromEntries(
+                Object.entries(value).map(([key, val]) => [
+                    key,
+                    cbxpetition_wp_unslash(val)
+                ])
+            );
+        }
+
+        return value;
+    }//end method cbxpetition_wp_unslash
+
+    /**
+     * Convert a value to a PHP-like string for supported scalar values.
+     *
+     * @param {*} value
+     * @returns {string}
+     */
+    function cbxpetition_to_string(value) {
+        if (value === null || typeof value === 'undefined') {
+            return '';
+        }
+
+        if (typeof value === 'boolean') {
+            return value ? '1' : '';
+        }
+
+        return String(value);
+    }//end method cbxpetition_to_string
+
+    /**
+     * WordPress-like HTML escaping.
+     *
+     * @param {*} value
+     * @returns {string}
+     */
+    function cbxpetition_esc_html(value) {
+        return cbxpetition_to_string(value)
+            .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
+            .replace(/&(?!(?:#\d+|#x[\da-f]+|[a-z][\da-z]+);)/gi, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }//end method cbxpetition_esc_html
+
+    /**
+     * WordPress-like attribute escaping.
+     *
+     * @param {*} value
+     * @returns {string}
+     */
+    function cbxpetition_esc_attr(value) {
+        return cbxpetition_esc_html(value);
+    }//end method cbxpetition_esc_attr
 
     jQuery(document).ready(function ($) {
         var cbxpetition_awn_options = {

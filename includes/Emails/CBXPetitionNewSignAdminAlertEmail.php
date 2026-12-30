@@ -27,18 +27,19 @@ if ( ! class_exists( 'CBXPetitionNewSignAdminAlertEmail', false ) ) :
 			$this->template_html = 'emails/new_sign_admin_alert.php';
 
 			$this->placeholders = [
-				'{petition}'             => '', //html
-				'{petition_url}'         => '',//petition plain url
-				'{petition_id}'          => '',
-				'{petition_title}'       => '',
-				'{signature_first_name}' => '',
-				'{signature_last_name}'  => '',
-				'{signature_email}'      => '',
-				'{signature_comment}'    => '',
-				'{signature_id}'         => '',
-				'{signature_count}'      => '',
-				'{signature_status}'     => '',
-				'{signature_edit_url}'   => '' //html
+				'{petition}'              => '', //html
+				'{petition_url}'          => '',//petition plain url
+				'{petition_id}'           => '',
+				'{petition_title}'        => '',
+				'{signature_first_name}'  => '',
+				'{signature_last_name}'   => '',
+				'{signature_email}'       => '',
+				'{signature_comment}'     => '',
+				'{signature_id}'          => '',
+				'{signature_count}'       => '',
+				'{signature_status}'      => '',
+				'{signature_status_slug}' => '',
+				'{signature_edit_url}'    => '' //html
 			];
 
 			// Triggers for this email.
@@ -162,7 +163,6 @@ if ( ! class_exists( 'CBXPetitionNewSignAdminAlertEmail', false ) ) :
 				$petition_sign_url = admin_url( 'edit.php?post_type=cbxpetition&page=cbxpetition-signatures&view=addedit&id=' . $log_id );
 
 				/* translators: %s: petition sign url */
-
 				$petition_sign_url_formatted = sprintf( '<a href="%s">' . wp_kses( __( 'To edit click this url.', 'cbxpetition' ), [] ) . '</a>', esc_url( $petition_sign_url ) );
 
 				//petition related
@@ -173,12 +173,13 @@ if ( ! class_exists( 'CBXPetitionNewSignAdminAlertEmail', false ) ) :
 				$this->placeholders['{signature_count}'] = cbxpetition_signature_count( $petition_id );
 
 				//signature related
-				$this->placeholders['{signature_first_name}'] = $log_data['f_name'];
-				$this->placeholders['{signature_last_name}']  = $log_data['l_name'];
-				$this->placeholders['{signature_email}']      = $log_data['email'];
-				$this->placeholders['{signature_comment}']    = $log_data['comment'];
-				$this->placeholders['{signature_id}']         = $log_id;
-				$this->placeholders['{signature_status}']     = $sign_status[ $log_data['state'] ] ?? '';
+				$this->placeholders['{signature_first_name}']  = $log_data['f_name'];
+				$this->placeholders['{signature_last_name}']   = $log_data['l_name'];
+				$this->placeholders['{signature_email}']       = $log_data['email'];
+				$this->placeholders['{signature_comment}']     = $log_data['comment'];
+				$this->placeholders['{signature_id}']          = $log_id;
+				$this->placeholders['{signature_status}']      = $sign_status[ $log_data['state'] ] ?? '';
+				$this->placeholders['{signature_status_slug}'] = $log_data['state'];
 
 				//signature and admin scope related
 				$this->placeholders['{signature_edit_url}'] = $petition_sign_url;

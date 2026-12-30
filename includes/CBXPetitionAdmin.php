@@ -641,6 +641,13 @@ class CBXPetitionAdmin {
 		$letter['recipients'] = PetitionHelper::recipient_checkRecipient( $petition_recipient );
 
 		update_post_meta( $post_id, '_cbxpetition_letter', $letter );
+
+		// outcome
+		$petition_outcome = isset( $petition_meta['outcome'] ) ? sanitize_key( $petition_meta['outcome'] ) : '';
+		update_post_meta( $post_id, '_cbxpetition_outcome', $petition_outcome );
+
+		$petition_outcome_details = isset( $petition_meta['outcome-details'] ) ? sanitize_textarea_field( $petition_meta['outcome-details'] ) : '';
+		update_post_meta( $post_id, '_cbxpetition_outcome_details', $petition_outcome_details );
 	}//end petition_meta_save
 
 	/**
@@ -1917,7 +1924,7 @@ class CBXPetitionAdmin {
 		$global_translation = PetitionHelper::global_translation_strings();
 
 		//enqueue js for settings page
-		if ( $page == 'cbxpetition-settings' ) {
+		if ( $page === 'cbxpetition-settings' ) {
 			//setting js dependencies
 			$setting_js_deps = [
 				'jquery',
@@ -2077,6 +2084,7 @@ class CBXPetitionAdmin {
 				'delete_text'                => esc_html__( 'Delete', 'cbxpetition' ),
 				'sort_text'                  => esc_html__( 'Sort', 'cbxpetition' ),
 				'photo'                      => [
+					'delete_button'          => esc_html__( 'Delete Photo', 'cbxpetition' ),
 					'exists'                 => 0,
 					'data'                   => '',
 					'max_files'              => $photo_max_files,

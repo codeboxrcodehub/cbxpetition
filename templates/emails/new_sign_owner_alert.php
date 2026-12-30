@@ -1,0 +1,103 @@
+<?php
+/**
+ * New sign notification email for petition owner
+ *
+ * This template can be overridden by copying it to yourtheme/cbxpetition/emails/new_sign_owner_alert.php
+ *
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
+$data = $email->object;
+
+do_action( 'cbxpetition_email_header', $email_heading, $email ); ?>
+    <div class="content-section">
+
+        <h2 class="heading">{email_heading}</h2>
+
+        <p class="message">
+            <?php echo wp_kses( __( 'A new signature has been added to your petition, "{petition}"! Here are the details:', 'cbxpetition' ), cbxpetition_wp_kses_link() ); ?>
+        </p>
+
+        <div class="form-summary-section">
+            <h3 class="form-summary-heading"><?php echo esc_html__( 'Petition Details:', 'cbxpetition' ); ?></h3>
+
+            <table role="presentation" class="form-summary-table" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td class="form-label" width="35%"><?php echo esc_html__( 'Title:', 'cbxpetition' ); ?></td>
+                    <td class="form-value">{petition}</td>
+                </tr>
+
+                <tr>
+                    <td class="form-label"><?php echo esc_html__( 'Total Signatures:', 'cbxpetition' ); ?></td>
+                    <td class="form-value">{signature_count}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="form-summary-section">
+            <h3 class="form-summary-heading"><?php echo esc_html__( 'Signature Details:', 'cbxpetition' ); ?></h3>
+
+            <table role="presentation" class="form-summary-table" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td class="form-label" width="35%"><?php echo esc_html__( 'First Name:', 'cbxpetition' ); ?></td>
+                    <td class="form-value">{signature_first_name}</td>
+                </tr>
+
+                <tr>
+                    <td class="form-label"><?php echo esc_html__( 'Last Name:', 'cbxpetition' ); ?></td>
+                    <td class="form-value">{signature_last_name}</td>
+                </tr>
+
+                <tr>
+                    <td class="form-label"><?php echo esc_html__( 'Email:', 'cbxpetition' ); ?></td>
+                    <td class="form-value">{signature_email}</td>
+                </tr>
+
+                <tr>
+                    <td class="form-label"><?php echo esc_html__( 'Comment:', 'cbxpetition' ); ?></td>
+                    <td class="form-value">{signature_comment}</td>
+                </tr>
+
+                <tr>
+                    <td class="form-label"><?php echo esc_html__( 'Signature Status:', 'cbxpetition' ); ?></td>
+                    <td class="form-value">
+                        <span class="component_status_{signature_status_slug}">{signature_status}</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <p class="message">
+            <?php esc_html_e( 'Please review the submission, take any necessary action if required, and follow up with the customer/user where appropriate.', 'cbxpetition' ); ?>
+        </p>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td class="button-center">
+                    <a href="{signature_edit_url}"
+                       class="button"><?php esc_html_e( 'Moderation', 'cbxpetition' ); ?></a>
+                </td>
+            </tr>
+        </table>
+
+        <p class="message">
+            <?php esc_html_e( 'Thank you', 'cbxpetition' ); ?>,<br>
+            <strong>{site_title}</strong>
+        </p>
+    </div>
+<?php
+/**
+ * Show user-defined additional content - this is set in each email's settings.
+ */
+if ( $additional_content ) {
+    echo wp_kses_post( wpautop( wptexturize( $additional_content ) ) );
+}
+
+do_action( 'cbxpetition_email_footer', $email );
+
+// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound

@@ -274,6 +274,8 @@ final class CBXPetition {
 		add_action( 'cbxpetition_archive_loop_item_content_inside', [ $public, 'loop_item_content_inside_stat' ] );
 		add_action( 'cbxpetition_archive_loop_item_content_inside', [ $public, 'loop_item_content_inside_sign_now' ] );
 		add_action( 'cbxpetition_archive_loop_item_heading_start', [ $public, 'loop_item_title' ] );
+
+		add_action('all_admin_notices', [$public, 'petition_stat_boxes']);
 	}//end method public_hooks
 
 	/**

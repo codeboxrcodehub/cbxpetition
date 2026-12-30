@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-07-26 05:38+0000\n"
+"POT-Creation-Date: 2026-12-30 17:58+0000\n"
 "Language: \n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -16,7 +16,7 @@ msgid " at "
 msgstr ""
 
 #. %s: number of days left
-#: includes/CBXPetitionPublic.php:922
+#: includes/CBXPetitionPublic.php:927
 #, php-format
 msgid "%s days left"
 msgstr ""
@@ -50,8 +50,14 @@ msgid "(Guest)"
 msgstr ""
 
 #. %s: signature link
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:174
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:172
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:193
+#, php-format
+msgid "<a href=\"%s\">View the signature on the petition page</a>"
+msgstr ""
+
+#. %s: signature link
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:177
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:173
 #, php-format
 msgid "<a href=\"%s\">View your signature on the petition page</a>"
 msgstr ""
@@ -71,7 +77,7 @@ msgid ""
 msgstr ""
 
 #. translators:translators: %s: plugin setting url for licence
-#: includes/CBXPetitionAdmin.php:2392
+#: includes/CBXPetitionAdmin.php:2400
 #, php-format
 msgid ""
 "<strong>Note:</strong> CBX Petition Pro Addon is custom plugin. This plugin "
@@ -88,6 +94,12 @@ msgid ""
 "details:"
 msgstr ""
 
+#: templates/emails/new_sign_owner_alert.php:23
+msgid ""
+"A new signature has been added to your petition, \"{petition}\"! Here are "
+"the details:"
+msgstr ""
+
 #. Description of the plugin
 msgid "A plugin to create, manage petition and collect signatures for petition"
 msgstr ""
@@ -101,38 +113,39 @@ msgstr ""
 msgid "Add Date"
 msgstr ""
 
-#: includes/CBXSetting.php:1051
+#: includes/CBXSetting.php:1357
 msgid "Add New"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:289
+#: includes/Helpers/PetitionHelper.php:291
 msgid "Add New Category"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:334
+#: includes/Helpers/PetitionHelper.php:336
 msgid "Add New Tag"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:294
+#: includes/Helpers/PetitionHelper.php:296
 msgid "Add or remove Categories"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:339
+#: includes/Helpers/PetitionHelper.php:341
 msgid "Add or remove Tags"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:296
+#: templates/admin/admin-metabox.php:281
 msgid "Add Recipient"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:555
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:92
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:87
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:85
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:93
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:94
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:90
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:86
 msgid "Additional content"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:285
+#: includes/Helpers/PetitionHelper.php:287
 msgid "All Categories"
 msgstr ""
 
@@ -144,28 +157,28 @@ msgstr ""
 msgid "All Signatures"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:330
+#: includes/Helpers/PetitionHelper.php:332
 msgid "All Tags"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1960
+#: includes/Helpers/PetitionHelper.php:2054
 msgid "Allow guest to sign"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1961
+#: includes/Helpers/PetitionHelper.php:2055
 msgid "Allow guest to sign petition or not."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:612
+#: includes/Helpers/PetitionHelper.php:614
 msgid "Approved"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1891
+#: includes/Helpers/PetitionHelper.php:1985
 msgid "Archive Slug"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1471
-#: includes/Helpers/PetitionHelper.php:2350
+#: includes/Helpers/PetitionHelper.php:1489
+#: includes/Helpers/PetitionHelper.php:2446
 msgid "Are you sure?"
 msgstr ""
 
@@ -173,24 +186,25 @@ msgstr ""
 msgid "Ascending"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1464
-#: includes/Helpers/PetitionHelper.php:2376
+#: includes/Helpers/PetitionHelper.php:1482
+#: includes/Helpers/PetitionHelper.php:2472
 msgid "Attention"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2074
+#: includes/Helpers/PetitionHelper.php:2169
 msgid "Auto Integration After Content"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2055
+#: includes/Helpers/PetitionHelper.php:2149
 msgid "Auto Integration Before Content"
 msgstr ""
 
 #. %s: list of placeholders
 #: includes/Emails/CBXPetitionEmail.php:530
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:59
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:62
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:60
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:60
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:61
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:65
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:61
 #, php-format
 msgid "Available placeholders: %s"
 msgstr ""
@@ -207,105 +221,106 @@ msgstr ""
 msgid "Back to list"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1773
-#: includes/Helpers/PetitionHelper.php:2061
-#: includes/Helpers/PetitionHelper.php:2086
+#: includes/Helpers/PetitionHelper.php:1867
+#: includes/Helpers/PetitionHelper.php:2155
+#: includes/Helpers/PetitionHelper.php:2181
 msgid "Banner"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1424 includes/CBXPetitionAdmin.php:1430
+#: includes/CBXPetitionAdmin.php:1431 includes/CBXPetitionAdmin.php:1437
 msgid "Banner delete failed, invalid petition."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1405
+#: includes/CBXPetitionAdmin.php:1412
 msgid "Banner delete failed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1472
+#: includes/CBXPetitionAdmin.php:1479
 msgid "Banner deleted successfully."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2179
+#: includes/Helpers/PetitionHelper.php:2275
 msgid ""
 "Banner extensions that are allowable to upload, if all unchecked then jpg, "
 "jpeg, gif, png are allowed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1295
+#: includes/CBXPetitionAdmin.php:1302
 msgid "Banner upload failed, file size is more than allowed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1289
+#: includes/CBXPetitionAdmin.php:1296
 msgid "Banner upload failed, file type not allowed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1241 includes/CBXPetitionAdmin.php:1247
+#: includes/CBXPetitionAdmin.php:1248 includes/CBXPetitionAdmin.php:1254
 msgid "Banner upload failed, invalid petition."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1394
+#: includes/CBXPetitionAdmin.php:1401
 msgid "Banner upload failed, no file received or invalid file."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2102
+#: includes/CBXPetitionAdmin.php:2110
 msgid "Banner upload failed, wrong file extension."
 msgstr ""
 
 #. %d: photo maximum size in mb
-#: includes/CBXPetitionAdmin.php:2105
+#: includes/CBXPetitionAdmin.php:2113
 msgid "Banner upload failed, wrong file size(Max %d MB)."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1496
+#: includes/Helpers/PetitionHelper.php:1514
 msgid "Banner upload failed, wrong file size."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2101 includes/Helpers/PetitionHelper.php:1495
+#: includes/CBXPetitionAdmin.php:2109 includes/Helpers/PetitionHelper.php:1513
 msgid "Banner upload failed, wrong file type."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1385
+#: includes/CBXPetitionAdmin.php:1392
 msgid "Banner uploaded successfully."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1839
+#: includes/Helpers/PetitionHelper.php:1933
 msgid "Basic Settings"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:597
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:134
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:129
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:127
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:135
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:136
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:132
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:128
 msgid "BCC"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1650
+#: includes/Helpers/PetitionHelper.php:1744
 msgid "Bmp"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:340 includes/Helpers/PetitionHelper.php:1469
-#: includes/Helpers/PetitionHelper.php:2360
-#: includes/Helpers/PetitionHelper.php:2381
+#: includes/CBXPetitionPublic.php:345 includes/Helpers/PetitionHelper.php:1487
+#: includes/Helpers/PetitionHelper.php:2456
+#: includes/Helpers/PetitionHelper.php:2477
 msgid "Cancel"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2365
+#: includes/Helpers/PetitionHelper.php:2461
 msgid "cancel and close"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:284
+#: includes/Helpers/PetitionHelper.php:286
 msgid "Categories"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:300
+#: includes/Helpers/PetitionHelper.php:302
 msgid "Categories list"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:301
+#: includes/Helpers/PetitionHelper.php:303
 msgid "Categories list navigation"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1907
+#: includes/Helpers/PetitionHelper.php:2001
 msgid "Category Slug"
 msgstr ""
 
@@ -317,11 +332,7 @@ msgstr ""
 msgid "CBX latest Petition Widget"
 msgstr ""
 
-#. Name of the plugin
-msgid "CBX Petition"
-msgstr ""
-
-#: templates/admin/support.php:208
+#: templates/admin/support.php:251
 msgid "CBX Petition for WordPress"
 msgstr ""
 
@@ -330,19 +341,19 @@ msgid "CBX Petition Options"
 msgstr ""
 
 #. PHP version
-#: cbxpetition.php:121
+#: cbxpetition.php:122
 #, php-format
 msgid "CBX Petition plugin requires PHP %s or higher!"
 msgstr ""
 
 #. WordPress version
-#: cbxpetition.php:112
+#: cbxpetition.php:113
 #, php-format
 msgid "CBX Petition plugin requires WordPress %s or higher!"
 msgstr ""
 
 #. %s: Plugin Link
-#: includes/CBXPetitionAdmin.php:1700
+#: includes/CBXPetitionAdmin.php:1707
 #, php-format
 msgid ""
 "CBX Petition Pro Addon has frontend petition submission features and more "
@@ -350,18 +361,18 @@ msgid ""
 msgstr ""
 
 #. PHP Version
-#: includes/CBXPetition.php:298
+#: includes/CBXPetition.php:300
 #, php-format
 msgid ""
 "CBX Petition requires at least PHP %s. Please upgrade PHP to run CBX "
 "Petition."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2232
+#: includes/CBXPetitionAdmin.php:2240
 msgid "CBX Petition reset setting html loaded successfully"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2257
+#: includes/CBXPetitionAdmin.php:2265
 msgid "CBX Petition setting options reset successfully"
 msgstr ""
 
@@ -373,46 +384,55 @@ msgstr ""
 msgid "CBX Petition Summary"
 msgstr ""
 
+#. Name of the plugin
+msgid "CBX Petition – Online Petitions & Campaigns"
+msgstr ""
+
+#: templates/admin/support.php:20
+msgid "CBX Petition – Online Petitions & Campaigns: Support & Docs"
+msgstr ""
+
 #: includes/CBXPetitionAdmin.php:101 templates/admin/email_manager.php:31
 msgid "CBX Petition: Email Manager"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2348
+#: includes/Helpers/PetitionHelper.php:2444
 msgctxt "cbxpetition-dialog"
 msgid "Cancel"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2349
+#: includes/Helpers/PetitionHelper.php:2445
 msgctxt "cbxpetition-dialog"
 msgid "Delete"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2347
+#: includes/Helpers/PetitionHelper.php:2443
 msgctxt "cbxpetition-dialog"
 msgid "Ok"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:589
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:126
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:121
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:119
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:127
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:128
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:124
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:120
 msgid "CC"
 msgstr ""
 
-#: templates/admin/support.php:116
+#: templates/admin/support.php:157
 msgid "Changelog of Core Plugin"
 msgstr ""
 
-#: templates/admin/support.php:153
+#: templates/admin/support.php:202
 msgid "Changelog Pro Addon"
 msgstr ""
 
-#: includes/CBXSetting.php:651 includes/Helpers/PetitionHelper.php:2470
+#: includes/CBXSetting.php:959 includes/Helpers/PetitionHelper.php:2570
 msgid "Check All"
 msgstr ""
 
 #. 1: Settings url 2. plugin url
-#: includes/CBXPetitionAdmin.php:1618 includes/CBXPetitionAdmin.php:1653
+#: includes/CBXPetitionAdmin.php:1625 includes/CBXPetitionAdmin.php:1660
 #, php-format
 msgid ""
 "Check Plugin <a href=\"%1$s\">Setting</a> and <a href=\"%2$s\" "
@@ -420,47 +440,48 @@ msgid ""
 "Documentation</a>"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2411
+#: includes/Helpers/PetitionHelper.php:2507
 msgid "Choose"
 msgstr ""
 
-#: includes/CBXSetting.php:916
+#: includes/CBXSetting.php:1222
 msgid "Choose Color"
 msgstr ""
 
-#: includes/CBXSetting.php:873
+#: includes/CBXSetting.php:1179
 msgid "Choose File"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2413
+#: includes/Helpers/PetitionHelper.php:2509
 msgid "Choose Files to Upload"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:295
-#: includes/Helpers/PetitionHelper.php:340
+#: includes/Helpers/PetitionHelper.php:297
+#: includes/Helpers/PetitionHelper.php:342
 msgid "Choose from the most used"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:566
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:103
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:98
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:96
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:104
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:105
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:101
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:97
 msgid "Choose which format of email to send."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2878
+#: includes/Helpers/PetitionHelper.php:2977
 msgid "Clean Template"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2361
+#: includes/Helpers/PetitionHelper.php:2457
 msgid "Clear"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2366
+#: includes/Helpers/PetitionHelper.php:2462
 msgid "clear and close"
 msgstr ""
 
-#: includes/CBXSetting.php:1083
+#: includes/CBXSetting.php:1389
 msgid "Clear Permalinks"
 msgstr ""
 
@@ -472,23 +493,23 @@ msgid ""
 "Click <a target=\"_blank\" href=\"%s\">here</a> to see all the petitions"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2211 includes/CBXPetitionAdmin.php:2213
-#: includes/Helpers/PetitionHelper.php:2343
+#: includes/CBXPetitionAdmin.php:2219 includes/CBXPetitionAdmin.php:2221
+#: includes/Helpers/PetitionHelper.php:2439
 msgid "Click to copy"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:167 includes/CBXPetitionPublic.php:182
-#: includes/CBXPetitionPublic.php:264 includes/CBXPetitionPublic.php:298
-#: includes/CBXPetitionPublic.php:400
+#: includes/CBXPetitionPublic.php:172 includes/CBXPetitionPublic.php:187
+#: includes/CBXPetitionPublic.php:269 includes/CBXPetitionPublic.php:303
+#: includes/CBXPetitionPublic.php:405
 msgid "Click to go home"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:238 includes/CBXPetitionPublic.php:247
-#: includes/CBXPetitionPublic.php:385
+#: includes/CBXPetitionPublic.php:243 includes/CBXPetitionPublic.php:252
+#: includes/CBXPetitionPublic.php:390
 msgid "Click to go petition page"
 msgstr ""
 
-#: includes/CBXSetting.php:375
+#: includes/CBXSetting.php:684
 msgid "Click to show hide"
 msgstr ""
 
@@ -497,7 +518,8 @@ msgstr ""
 msgid "Cloning is forbidden."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1458
+#: includes/Helpers/PetitionHelper.php:1476
+#: includes/Helpers/PetitionHelper.php:2515
 msgid "Close"
 msgstr ""
 
@@ -505,32 +527,32 @@ msgstr ""
 msgid "Codeboxr"
 msgstr ""
 
-#: templates/admin/support.php:292
+#: templates/admin/support.php:335
 msgid "Codeboxr News Updates"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2367
+#: includes/Helpers/PetitionHelper.php:2463
 msgid "color input field"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2355
+#: includes/Helpers/PetitionHelper.php:2451
 msgid "color picker dialog"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2368
+#: includes/Helpers/PetitionHelper.php:2464
 msgid "color selection area"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2357
+#: includes/Helpers/PetitionHelper.php:2453
 msgid "color swatch"
 msgstr ""
 
-#: templates/admin/support.php:79
+#: templates/admin/support.php:78
 msgid "Coming Soon ..."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1733 includes/PetitionSignListTable.php:239
-#: templates/petition/sign-form.php:223
+#: includes/CBXPetitionAdmin.php:1740 includes/PetitionSignListTable.php:239
+#: templates/petition/sign-form.php:218
 msgid "Comment"
 msgstr ""
 
@@ -539,38 +561,43 @@ msgid "Comment(Optional)"
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:64
+#: templates/emails/new_sign_owner_alert.php:62
 #: templates/emails/new_sign_user_alert.php:68
 #: templates/emails/sign_approve_user_email.php:56
 msgid "Comment:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1474
+#: includes/Helpers/PetitionHelper.php:1492
 msgid "Confirm Logout?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1467
-#: includes/Helpers/PetitionHelper.php:2379
+#: includes/Helpers/PetitionHelper.php:1485
+#: includes/Helpers/PetitionHelper.php:2475
 msgid "Confirmation"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2342
+#: includes/Helpers/PetitionHelper.php:2438
 msgid "Copied"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2344
+#: includes/Helpers/PetitionHelper.php:2440
 msgid "Copied to clipboard"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2341
+#: includes/Helpers/PetitionHelper.php:2437
 msgid "Copy"
 msgstr ""
 
-#: templates/admin/support.php:238
+#: templates/admin/support.php:281
 msgid "Core Plugin Support"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:243
-#: includes/Helpers/PetitionHelper.php:244
+#: includes/CBXPetitionPublic.php:1050
+msgid "Create New Petition"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:245
+#: includes/Helpers/PetitionHelper.php:246
 msgid "Create Petition"
 msgstr ""
 
@@ -579,7 +606,7 @@ msgstr ""
 msgid "Current Page"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1680
+#: includes/CBXPetitionAdmin.php:1687
 msgid ""
 "Current version of  CBX Petition Pro Addon is not compatible with core  CBX "
 "Petition plugin and  CBX Petition Pro Addon is forced deactivate."
@@ -594,26 +621,26 @@ msgstr ""
 msgid "Dear {signature_first_name} {signature_last_name},"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1987
+#: includes/Helpers/PetitionHelper.php:2081
 msgid ""
 "Default guest user is shown wordpress core login form. Pro addon helps to "
 "integrate 3rd party plugins like woocommerce, restrict content pro etc."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1952
+#: includes/Helpers/PetitionHelper.php:2046
 msgid "Default Sign Status"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2077 includes/PetitionSignListTable.php:131
+#: includes/CBXPetitionAdmin.php:2084 includes/PetitionSignListTable.php:131
 #: includes/PetitionSignListTable.php:281
 msgid "Delete"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:192
+#: templates/admin/admin-metabox.php:177
 msgid "Delete Banner"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2277
+#: includes/Helpers/PetitionHelper.php:2373
 msgid ""
 "Delete Global Config data(options/plugin settings), custom table(s), "
 "files/folders, all petition custom post type  created by this plugin on "
@@ -625,15 +652,20 @@ msgstr ""
 msgid "Delete my signature"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:154
+#: includes/CBXPetitionAdmin.php:2087 templates/admin/admin-metabox.php:140
 msgid "Delete Photo"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:269 templates/admin/admin-metabox.php:325
+#: templates/admin/admin-metabox.php:254 templates/admin/admin-metabox.php:310
 msgid "Delete Recipient"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:326
+#: templates/emails/new_sign_user_alert.php:97
+#: templates/emails/new_sign_user_alert.php:115
+msgid "Delete Signature"
+msgstr ""
+
+#: includes/CBXPetitionPublic.php:331
 msgid "Delete Signature Confirmation"
 msgstr ""
 
@@ -641,7 +673,7 @@ msgstr ""
 msgid "Descending"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:262 templates/admin/admin-metabox.php:315
+#: templates/admin/admin-metabox.php:247 templates/admin/admin-metabox.php:300
 msgid "Designation"
 msgstr ""
 
@@ -653,7 +685,7 @@ msgstr ""
 msgid "Display for Current Petition"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2024
+#: includes/Helpers/PetitionHelper.php:2118
 msgid "Display signature per page in pagination"
 msgstr ""
 
@@ -663,25 +695,25 @@ msgid ""
 "cbxpetition-guest-login-trigger\" href=\"#\">please login</a>"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1534 includes/CBXPetitionAdmin.php:1535
+#: includes/CBXPetitionAdmin.php:1541 includes/CBXPetitionAdmin.php:1542
 msgid "Documentation"
 msgstr ""
 
-#: templates/admin/support.php:218
+#: templates/admin/support.php:261
 msgid "Documentation & User Guide"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1828
+#: includes/Helpers/PetitionHelper.php:1922
 msgid "Don't show login form, show default login url"
 msgstr ""
 
-#: includes/CBXSetting.php:819 includes/PetitionSignListTable.php:126
+#: includes/CBXSetting.php:1126 includes/PetitionSignListTable.php:126
 #: templates/admin/admin-signs-listing.php:76
 #: templates/admin/email_manager_list.php:87
 msgid "Edit"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:290
+#: includes/Helpers/PetitionHelper.php:292
 msgid "Edit Category"
 msgstr ""
 
@@ -690,7 +722,7 @@ msgid "Edit notifications"
 msgstr ""
 
 #: includes/PetitionSignListTable.php:95
-#: includes/Helpers/PetitionHelper.php:245
+#: includes/Helpers/PetitionHelper.php:247
 msgid "Edit Petition"
 msgstr ""
 
@@ -698,47 +730,51 @@ msgstr ""
 msgid "Edit Signature"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:335
+#: includes/Helpers/PetitionHelper.php:337
 msgid "Edit Tag"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1732 includes/PetitionSignListTable.php:243
+#: includes/CBXPetitionAdmin.php:1739 includes/PetitionSignListTable.php:243
 #: includes/Emails/CBXPetitionEmail.php:593
 #: includes/Emails/CBXPetitionEmail.php:601
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:72
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:130
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:138
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:125
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:133
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:123
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:131
-#: templates/admin/admin-metabox.php:266 templates/admin/admin-metabox.php:321
-#: templates/admin/admin-sign-edit.php:107 templates/petition/sign-form.php:195
-#: templates/petition/sign-form.php:200
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:73
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:131
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:139
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:132
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:140
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:128
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:136
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:124
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:132
+#: templates/admin/admin-metabox.php:251 templates/admin/admin-metabox.php:306
+#: templates/admin/admin-sign-edit.php:107 templates/petition/sign-form.php:190
+#: templates/petition/sign-form.php:195
 msgid "Email"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:500
+#: includes/CBXPetitionPublic.php:505
 msgid ""
 "Email already exists to any registered user. Either login or try with "
 "different email address."
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:547
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:84
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:79
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:77
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:85
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:86
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:82
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:78
 msgid "Email heading"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:551
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:88
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:83
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:81
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:89
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:90
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:86
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:82
 msgid "Email heading here"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:496
+#: includes/CBXPetitionPublic.php:501
 msgid "Email is required and needs valid email address"
 msgstr ""
 
@@ -747,20 +783,22 @@ msgid "Email notifications"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:600
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:137
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:132
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:130
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:138
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:139
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:135
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:131
 msgid "Email Recipient(s) as BCC. Put multiple as comma."
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:592
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:129
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:124
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:122
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:130
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:131
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:127
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:123
 msgid "Email Recipient(s) as CC. Put multiple as comma."
 msgstr ""
 
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:71
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:72
 msgid "Email Recipient(s). Put multiple as comma."
 msgstr ""
 
@@ -771,36 +809,41 @@ msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:576
 #: includes/Emails/CBXPetitionEmail.php:584
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:113
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:121
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:108
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:116
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:106
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:114
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:114
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:122
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:115
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:123
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:111
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:119
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:107
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:115
 msgid ""
 "Email sent from name. Put empty to set this from WordPress core or via any "
 "smtp plugin."
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:543
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:80
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:75
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:73
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:81
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:82
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:78
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:74
 msgid "Email subject here"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2211
+#: includes/Helpers/PetitionHelper.php:2307
 msgid "Email Template"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:564
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:101
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:96
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:94
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:102
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:103
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:99
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:95
 msgid "Email type"
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:59
+#: templates/emails/new_sign_owner_alert.php:57
 #: templates/emails/sign_approve_user_email.php:51
 msgid "Email:"
 msgstr ""
@@ -809,46 +852,48 @@ msgstr ""
 msgid "Emails"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2048
+#: includes/Helpers/PetitionHelper.php:2142
 msgid "Enable Auto Integration"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1900
+#: includes/Helpers/PetitionHelper.php:1994
 msgid "Enable Category"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1914
+#: includes/Helpers/PetitionHelper.php:2008
 msgid "Enable Tag"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:535
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:64
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:67
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:65
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:65
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:66
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:70
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:66
 msgid "Enable this email notification"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:533
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:62
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:65
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:63
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:63
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:64
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:68
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:64
 msgid "Enable/Disable"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2008
+#: includes/Helpers/PetitionHelper.php:2102
 msgid ""
 "Enable/Disable (To make this feature work need to enable user email "
 "notification on and user email template should have the tag syntax <code>"
 "{activation_link}</code>)"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1901
+#: includes/Helpers/PetitionHelper.php:1995
 msgid ""
 "Enable/disable category taxonomy for petition. Category is hierarchical "
 "taxonomy."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1915
+#: includes/Helpers/PetitionHelper.php:2009
 msgid ""
 "Enable/disable tag taxonomy for petition. Tag is non hierarchical taxonomy."
 msgstr ""
@@ -857,47 +902,44 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: templates/emails/new_sign_admin_alert.php:89
-msgid "Encourage more signatures by sharing your petition."
-msgstr ""
-
-#: includes/Helpers/PetitionHelper.php:1465
-#: includes/Helpers/PetitionHelper.php:2377
+#: includes/Helpers/PetitionHelper.php:1483
+#: includes/Helpers/PetitionHelper.php:2473
 msgid "Error"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:658
+#: includes/CBXPetitionAdmin.php:665
 msgid "Expire"
 msgstr ""
 
-#: includes/CBXPetitionShortCodes.php:233
+#: includes/CBXPetitionShortCodes.php:229
 msgid "Expire Date"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:79
+#: templates/admin/admin-metabox.php:88
 msgid "Expire Date(*)"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:914
+#: includes/CBXPetitionPublic.php:919
+#: includes/Helpers/petition_functions.php:677
 msgid "Expired"
 msgstr ""
 
 #. %s: Petition expire date
-#: includes/CBXPetitionAdmin.php:2170
+#: includes/CBXPetitionAdmin.php:2178
 #, php-format
 msgid "Expiry Date: %s"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1057 includes/CBXPetitionAdmin.php:1315
-#: includes/CBXPetitionAdmin.php:1459
+#: includes/CBXPetitionAdmin.php:1064 includes/CBXPetitionAdmin.php:1322
+#: includes/CBXPetitionAdmin.php:1466
 msgid "Failed to initialize the filesystem."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1163
+#: includes/CBXPetitionAdmin.php:1170
 msgid "Failed to initialize the filesystem. Photos delete paused."
 msgstr ""
 
-#: templates/admin/admin-metabox.php:185
+#: templates/admin/admin-metabox.php:170
 msgid "Featured Banner"
 msgstr ""
 
@@ -905,25 +947,26 @@ msgstr ""
 msgid "Field"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1078 includes/CBXPetitionAdmin.php:1476
+#: includes/CBXPetitionAdmin.php:1085 includes/CBXPetitionAdmin.php:1483
 msgid "File/photo delete failed, seems doesn't exists, removed from database."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2414
+#: includes/Helpers/PetitionHelper.php:2510
 msgid "files selected"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1730 includes/PetitionSignListTable.php:241
-#: templates/admin/admin-sign-edit.php:95 templates/petition/sign-form.php:175
-#: templates/petition/sign-form.php:179
+#: includes/CBXPetitionAdmin.php:1737 includes/PetitionSignListTable.php:241
+#: templates/admin/admin-sign-edit.php:95 templates/petition/sign-form.php:170
+#: templates/petition/sign-form.php:174
 msgid "First Name"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:484
+#: includes/CBXPetitionPublic.php:489
 msgid "First name is required and needs at least 3 characters."
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:49
+#: templates/emails/new_sign_owner_alert.php:47
 #: templates/emails/new_sign_user_alert.php:53
 #: templates/emails/sign_approve_user_email.php:41
 msgid "First Name:"
@@ -933,80 +976,80 @@ msgstr ""
 msgid "First page"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2226
+#: includes/Helpers/PetitionHelper.php:2322
 msgid "Footer Text"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1530 includes/CBXPetitionAdmin.php:1531
+#: includes/CBXPetitionAdmin.php:1537 includes/CBXPetitionAdmin.php:1538
 msgid "Free Support"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:581
 #: includes/Emails/CBXPetitionEmail.php:585
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:118
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:122
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:113
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:117
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:111
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:115
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:119
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:123
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:120
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:124
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:116
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:120
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:112
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:116
 msgid "From Email"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:573
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:110
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:105
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:103
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:111
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:112
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:108
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:104
 msgid "From Name"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:577
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:114
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:109
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:107
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:115
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:116
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:112
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:108
 msgid "From name"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:34
+#: templates/admin/admin-metabox.php:40
 msgid "General"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1843
+#: includes/Helpers/PetitionHelper.php:1937
 msgid "General Settings"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2877
+#: includes/Helpers/PetitionHelper.php:2976
 msgid "General Template"
 msgstr ""
 
-#: templates/admin/support.php:32
-msgid "Get Free & Pro Addons"
-msgstr ""
-
-#: includes/Helpers/PetitionHelper.php:1646
+#: includes/Helpers/PetitionHelper.php:1740
 msgid "Gif"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1847
+#: includes/Helpers/PetitionHelper.php:1941
 msgid "Global Email Template"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:106 includes/CBXPetitionAdmin.php:1933
-#: includes/CBXPetitionAdmin.php:2012 includes/CBXPetitionAdmin.php:2109
+#: includes/CBXPetitionAdmin.php:106 includes/CBXPetitionAdmin.php:1940
+#: includes/CBXPetitionAdmin.php:2019 includes/CBXPetitionAdmin.php:2117
 #: templates/admin/admin-sign-edit.php:43
 #: templates/admin/admin-signs-listing.php:43 templates/admin/support.php:24
 msgid "Global Settings"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:375
+#: includes/CBXPetitionPublic.php:380
 msgid "Go to Home"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1194
 #: includes/Helpers/PetitionHelper.php:1212
+#: includes/Helpers/PetitionHelper.php:1230
 msgid "Guest"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2007
+#: includes/Helpers/PetitionHelper.php:2101
 msgid "Guest Email Verify"
 msgstr ""
 
@@ -1014,15 +1057,15 @@ msgstr ""
 msgid "Guest signature verification"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1986
+#: includes/Helpers/PetitionHelper.php:2080
 msgid "Guest User Login Form"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2219
+#: includes/Helpers/PetitionHelper.php:2315
 msgid "Header Image"
 msgstr ""
 
-#: templates/admin/support.php:197
+#: templates/admin/support.php:240
 msgid "Help & Supports"
 msgstr ""
 
@@ -1049,25 +1092,25 @@ msgstr ""
 msgid "https://codeboxr.com/product/cbx-petition-for-wordpress/"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2369
+#: includes/Helpers/PetitionHelper.php:2465
 msgid "hue selection slider"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1728
+#: includes/CBXPetitionAdmin.php:1735
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:157
 msgid "ID"
 msgstr ""
 
 #. %s: delete link
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:207
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:199
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:211
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:201
 #, php-format
 msgid ""
 "If you wish to remove your signature, you can <a href=\"%s\">click here to "
 "delete it</a>."
 msgstr ""
 
-#: templates/emails/new_sign_user_alert.php:84
+#: templates/emails/new_sign_user_alert.php:86
 msgid "Important: Confirm Your Signature"
 msgstr ""
 
@@ -1077,17 +1120,17 @@ msgid ""
 "current/visiting petition."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1462
-#: includes/Helpers/PetitionHelper.php:2374
+#: includes/Helpers/PetitionHelper.php:1480
+#: includes/Helpers/PetitionHelper.php:2470
 msgid "Info"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:729
+#: includes/CBXPetitionPublic.php:734
 msgid "Invalid petition, petition doesn't exist or expired."
 msgstr ""
 
 #: includes/CBXPetitionAdmin.php:331 includes/CBXPetitionAdmin.php:413
-#: includes/CBXPetitionPublic.php:479
+#: includes/CBXPetitionPublic.php:484
 msgid "Invalid petition, petition doesn't exists or expired."
 msgstr ""
 
@@ -1099,15 +1142,15 @@ msgstr ""
 msgid "Invalid signature or not found"
 msgstr ""
 
-#: templates/petition/sign-form.php:229
+#: templates/petition/sign-form.php:224
 msgid "I’m signing because… (optional)"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1645
+#: includes/Helpers/PetitionHelper.php:1739
 msgid "Jpeg"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1644
+#: includes/Helpers/PetitionHelper.php:1738
 msgid "Jpg"
 msgstr ""
 
@@ -1115,17 +1158,18 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1731 includes/PetitionSignListTable.php:242
-#: templates/admin/admin-sign-edit.php:101 templates/petition/sign-form.php:184
-#: templates/petition/sign-form.php:188
+#: includes/CBXPetitionAdmin.php:1738 includes/PetitionSignListTable.php:242
+#: templates/admin/admin-sign-edit.php:101 templates/petition/sign-form.php:179
+#: templates/petition/sign-form.php:183
 msgid "Last Name"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:489
+#: includes/CBXPetitionPublic.php:494
 msgid "Last name is required and needs at least 3 characters."
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:54
+#: templates/emails/new_sign_owner_alert.php:52
 #: templates/emails/new_sign_user_alert.php:58
 #: templates/emails/sign_approve_user_email.php:46
 msgid "Last Name:"
@@ -1140,34 +1184,34 @@ msgstr ""
 msgid "Latest Petitions"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2065
-#: includes/Helpers/PetitionHelper.php:2090
+#: includes/Helpers/PetitionHelper.php:2160
+#: includes/Helpers/PetitionHelper.php:2186
 msgid "Letter"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1777
+#: includes/Helpers/PetitionHelper.php:1871
 msgid "letter"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:285
+#: templates/admin/admin-metabox.php:270
 msgid "Letter Copy"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:296
+#: templates/admin/admin-metabox.php:281
 msgid "Letter Recipients"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1453
+#: includes/Helpers/PetitionHelper.php:1471
 #: templates/petition/signatures.php:52
 msgid "Load More"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1466
-#: includes/Helpers/PetitionHelper.php:2378
+#: includes/Helpers/PetitionHelper.php:1484
+#: includes/Helpers/PetitionHelper.php:2474
 msgid "Loading"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1871
+#: includes/Helpers/PetitionHelper.php:1965
 msgid "Loading ..."
 msgstr ""
 
@@ -1175,15 +1219,18 @@ msgstr ""
 msgid "Location(Optional)"
 msgstr ""
 
-#: templates/petition/sign-form.php:236
+#: templates/petition/sign-form.php:231
 msgid "Location/address"
 msgstr ""
 
-#: templates/petition/sign-form.php:234
+#: templates/petition/sign-form.php:229
 msgid "Location/Address(optional)"
 msgstr ""
 
-#: templates/emails/new_sign_user_alert.php:92
+#: includes/Helpers/petition_functions.php:675
+msgid "Lost"
+msgstr ""
+
 #: templates/emails/sign_approve_user_email.php:67
 msgid "Manage Your Signature"
 msgstr ""
@@ -1193,26 +1240,27 @@ msgid "Manually Triggered"
 msgstr ""
 
 #. %d: Max photo number
-#: templates/admin/admin-metabox.php:127
+#: templates/admin/admin-metabox.php:113
 msgid "Max photos: %d"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2108
+#: includes/Helpers/PetitionHelper.php:2204
 msgid "Maximum number of photos allowed in petition"
 msgstr ""
 
 #. %d: Maximum file number
-#: includes/CBXPetitionAdmin.php:894
+#: includes/CBXPetitionAdmin.php:901
 msgid ""
 "Maximum photo upload limit %d crossed, you can not upload more before delete "
 "one."
 msgstr ""
 
-#: templates/admin/admin-metabox.php:37
+#: templates/admin/admin-metabox.php:43
 msgid "Media"
 msgstr ""
 
-#: templates/emails/new_sign_admin_alert.php:83
+#: templates/emails/new_sign_admin_alert.php:85
+#: templates/emails/new_sign_owner_alert.php:83
 msgid "Moderation"
 msgstr ""
 
@@ -1220,7 +1268,7 @@ msgstr ""
 msgid "Modified Date"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:254 templates/admin/admin-metabox.php:304
+#: templates/admin/admin-metabox.php:239 templates/admin/admin-metabox.php:289
 msgid "Move Recipient"
 msgstr ""
 
@@ -1229,30 +1277,31 @@ msgid "Multipart"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:558
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:95
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:90
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:88
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:96
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:97
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:93
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:89
 msgid "N/A"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:258 templates/admin/admin-metabox.php:309
+#: templates/admin/admin-metabox.php:243 templates/admin/admin-metabox.php:294
 msgid "Name"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:288
+#: includes/Helpers/PetitionHelper.php:290
 msgid "New Category Name"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2009 templates/admin/admin-sign-edit.php:41
+#: includes/CBXPetitionAdmin.php:2016 templates/admin/admin-sign-edit.php:41
 msgid "New Petition"
 msgstr ""
 
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:200
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:210
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:201
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:211
 msgid "New Petition Signature"
 msgstr ""
 
-#: templates/admin/support.php:86
+#: templates/admin/support.php:85
 msgid "New Plugins: HRM & ERP "
 msgstr ""
 
@@ -1260,11 +1309,19 @@ msgstr ""
 msgid "New sign admin email alert"
 msgstr ""
 
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:24
+msgid "New sign petition owner email alert"
+msgstr ""
+
 #: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:24
 msgid "New sign user email alert"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:333
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:234
+msgid "New Signature on Your Petition"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:335
 msgid "New Tag Name"
 msgstr ""
 
@@ -1278,10 +1335,14 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1967
-#: includes/Helpers/PetitionHelper.php:2002
-#: includes/Helpers/PetitionHelper.php:2036
-#: includes/Helpers/PetitionHelper.php:2282
+#: templates/emails/new_sign_user_alert.php:105
+msgid "Next Steps: Manage Your Signature"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:2061
+#: includes/Helpers/PetitionHelper.php:2096
+#: includes/Helpers/PetitionHelper.php:2130
+#: includes/Helpers/PetitionHelper.php:2378
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:171
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:184
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:197
@@ -1295,8 +1356,16 @@ msgstr ""
 msgid "No account yet? <a href=\"%s\">Register</a>"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:299
+#: includes/Helpers/petition_functions.php:679
+msgid "No Action"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:301
 msgid "No Categories"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:696
+msgid "No final outcome yet"
 msgstr ""
 
 #: includes/PetitionSignListTable.php:476
@@ -1304,29 +1373,29 @@ msgid ""
 "No petition sign found. Please change your search criteria for better result."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:344
+#: includes/Helpers/PetitionHelper.php:346
 msgid "No Tags"
 msgstr ""
 
-#: templates/petition/sign-form.php:110
+#: templates/petition/sign-form.php:105
 msgid "No valid petition found."
 msgstr ""
 
-#: includes/CBXPetitionShortCodes.php:79 includes/CBXPetitionShortCodes.php:314
-#: includes/CBXPetitionShortCodes.php:357
-#: includes/CBXPetitionShortCodes.php:398
-#: includes/CBXPetitionShortCodes.php:439
-#: includes/CBXPetitionShortCodes.php:487
-#: includes/CBXPetitionShortCodes.php:554
+#: includes/CBXPetitionShortCodes.php:76 includes/CBXPetitionShortCodes.php:308
+#: includes/CBXPetitionShortCodes.php:350
+#: includes/CBXPetitionShortCodes.php:390
+#: includes/CBXPetitionShortCodes.php:430
+#: includes/CBXPetitionShortCodes.php:477
+#: includes/CBXPetitionShortCodes.php:543
 msgid "No valid petition id found."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:298
-#: includes/Helpers/PetitionHelper.php:343
+#: includes/Helpers/PetitionHelper.php:300
+#: includes/Helpers/PetitionHelper.php:345
 msgid "Not Found"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:693
+#: includes/CBXPetitionAdmin.php:700
 msgid "Not Set Yet"
 msgstr ""
 
@@ -1348,8 +1417,8 @@ msgstr ""
 msgid "Number of signs per page:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1468
-#: includes/Helpers/PetitionHelper.php:2380
+#: includes/Helpers/PetitionHelper.php:1486
+#: includes/Helpers/PetitionHelper.php:2476
 msgid "OK"
 msgstr ""
 
@@ -1357,47 +1426,65 @@ msgstr ""
 msgid "On signature approval email is sent to user."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2276
+#: includes/Helpers/PetitionHelper.php:2372
 msgid "On Uninstall delete plugin data"
 msgstr ""
 
-#: templates/emails/new_sign_user_alert.php:86
+#: templates/emails/new_sign_user_alert.php:89
 msgid "Once verified, your signature will be counted."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1472
-#: includes/Helpers/PetitionHelper.php:2351
+#: includes/Helpers/PetitionHelper.php:1490
+#: includes/Helpers/PetitionHelper.php:2447
 msgid "Once you delete, it's gone forever. You can not revert it back."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1475
+#: includes/Helpers/PetitionHelper.php:1493
 msgid "Once you logout you can not undone this process."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2477
-#: includes/Helpers/PetitionHelper.php:2498
+#: includes/Helpers/PetitionHelper.php:2577
+#: includes/Helpers/PetitionHelper.php:2598
 msgid "Option ID"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2476
-#: includes/Helpers/PetitionHelper.php:2497
+#: includes/Helpers/PetitionHelper.php:2576
+#: includes/Helpers/PetitionHelper.php:2597
 msgid "Option Name"
 msgstr ""
 
-#: templates/admin/support.php:257
+#: includes/Helpers/petition_functions.php:700
+msgid "Organizer voluntarily withdrew the petition"
+msgstr ""
+
+#: templates/admin/support.php:300
 msgid "Other WordPress Plugins"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:2157
+#: includes/Helpers/PetitionHelper.php:2183
+#: templates/admin/admin-metabox.php:330
+msgid "Outcome"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:704
+msgid "Outcome cannot currently be determined"
+msgstr ""
+
+#: templates/admin/admin-metabox.php:348
+msgid "Outcome Details"
 msgstr ""
 
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:158
 msgid "Page"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:103
+#: includes/Helpers/PetitionHelper.php:105
 msgctxt "Page slug"
 msgid "cbxpetition-dashboard"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:104
+#: includes/Helpers/PetitionHelper.php:106
 msgctxt "Page title"
 msgid "Petition Dashboard"
 msgstr ""
@@ -1409,80 +1496,90 @@ msgctxt "paging"
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:286
+#: includes/Helpers/PetitionHelper.php:288
 msgid "Parent Category"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:287
+#: includes/Helpers/PetitionHelper.php:289
 msgid "Parent Category:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:240
+#: includes/Helpers/PetitionHelper.php:242
 msgid "Parent Item:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:331
+#: includes/Helpers/PetitionHelper.php:333
 msgid "Parent Tag"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:332
+#: includes/Helpers/PetitionHelper.php:334
 msgid "Parent Tag:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:611
+#: includes/Helpers/petition_functions.php:674
+msgid "Partially Won"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:613
+#: includes/Helpers/petition_functions.php:672
 msgid "Pending"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2297
+#: includes/CBXPetitionAdmin.php:2305
 msgid "Permalink cache cleared successfully"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1729 includes/PetitionSignListTable.php:244
+#: includes/CBXPetitionAdmin.php:1736 includes/PetitionSignListTable.php:244
 #: templates/taxonomy-cbxpetition.php:22
-#: includes/Helpers/PetitionHelper.php:251
-#: includes/Helpers/PetitionHelper.php:252
+#: includes/Helpers/PetitionHelper.php:253
+#: includes/Helpers/PetitionHelper.php:254
 #: templates/admin/admin-sign-edit.php:56
 msgid "Petition"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2042
+#: includes/Helpers/petition_functions.php:697
+msgid "Petition achieved its intended goal"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:2136
 msgid "Petition Auto Integration"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2164
+#: includes/Helpers/PetitionHelper.php:2260
 msgid "Petition Banner Configuration"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2178
+#: includes/Helpers/PetitionHelper.php:2274
 msgid "Petition Banner Extensions"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2170
+#: includes/Helpers/PetitionHelper.php:2266
 msgid "Petition Banner Max File Size(MB)"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2194
+#: includes/Helpers/PetitionHelper.php:2290
 msgid "Petition Banner max height"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2186
+#: includes/Helpers/PetitionHelper.php:2282
 msgid "Petition Banner max width"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1937
+#: includes/Helpers/PetitionHelper.php:2031
 msgid "Petition Basic"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:277
+#: includes/Helpers/PetitionHelper.php:279
 msgctxt "Petition category slug"
 msgid "petition-cat"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1908
+#: includes/Helpers/PetitionHelper.php:2002
 msgid "Petition category slug. Default: petition-cat"
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:29
+#: templates/emails/new_sign_owner_alert.php:27
 #: templates/emails/new_sign_user_alert.php:26
 #: templates/emails/sign_approve_user_email.php:21
 msgid "Petition Details:"
@@ -1496,8 +1593,20 @@ msgstr ""
 msgid "Petition Display Order By ID/Page"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2205
+#: includes/Helpers/PetitionHelper.php:2301
 msgid "Petition Email Template"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:703
+msgid "Petition ended but no action was taken"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:701
+msgid "Petition ended without reaching a meaningful outcome"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:699
+msgid "Petition failed to achieve its objective"
 msgstr ""
 
 #: includes/Widgets/Classic/CBXPetitionSignformWidget.php:53
@@ -1505,55 +1614,59 @@ msgstr ""
 msgid "Petition ID:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2123
+#: templates/petition/outcome.php:58
+msgid "Petition outcome"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:2219
 msgid "Petition Photo Extensions"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2107
+#: includes/Helpers/PetitionHelper.php:2203
 msgid "Petition Photo Limit"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2115
+#: includes/Helpers/PetitionHelper.php:2211
 msgid "Petition Photo Max File Size(MB)"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2155
+#: includes/Helpers/PetitionHelper.php:2251
 msgid "Petition Photo Thumbnail max height"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2147
+#: includes/Helpers/PetitionHelper.php:2243
 msgid "Petition Photo Thumbnail max width"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2101
+#: includes/Helpers/PetitionHelper.php:2197
 msgid "Petition Photo(s) Configuration"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2139
+#: includes/Helpers/PetitionHelper.php:2235
 msgid "Petition Photo(s) max height"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2131
+#: includes/Helpers/PetitionHelper.php:2227
 msgid "Petition Photo(s) max width"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:129
+#: templates/admin/admin-metabox.php:115
 msgid "Petition Photos"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1196
+#: includes/CBXPetitionAdmin.php:1203
 msgid "Petition photos thumbnail folder delete failed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1194
+#: includes/CBXPetitionAdmin.php:1201
 msgid "Petition photos thumbnail folder deleted."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1892
+#: includes/Helpers/PetitionHelper.php:1986
 msgid "Petition post type archive slug. Default: cbxpetition"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1885
+#: includes/Helpers/PetitionHelper.php:1979
 msgid "Petition post type slug. Default: cbxpetition"
 msgstr ""
 
@@ -1566,11 +1679,11 @@ msgstr ""
 msgid "Petition Sign Form"
 msgstr ""
 
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:253
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:260
 msgid "Petition Signed"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1884
+#: includes/Helpers/PetitionHelper.php:1978
 msgid "Petition Slug"
 msgstr ""
 
@@ -1583,37 +1696,41 @@ msgstr ""
 msgid "Petition Summary Sections"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:322
+#: includes/Helpers/PetitionHelper.php:324
 msgctxt "Petition tag slug"
 msgid "petition-tag"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1922
+#: includes/Helpers/PetitionHelper.php:2016
 msgid "Petition tag slug. Default: petition-tag"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1944
+#: includes/Helpers/PetitionHelper.php:2038
 msgid "Petition terms and condition page."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1943
+#: includes/Helpers/PetitionHelper.php:2037
 msgid "Petition Terms Page"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2112
+#: includes/CBXPetitionAdmin.php:2120
 msgid "Petition Title"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2113
+#: includes/CBXPetitionAdmin.php:2121
 msgid "Petition title here"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2016 includes/CBXPetitionAdmin.php:2111
-#: includes/CBXPetitionPublic.php:330 includes/CBXPetitionPublic.php:370
+#: includes/Helpers/petition_functions.php:702
+msgid "Petition was replaced by another petition or action"
+msgstr ""
+
+#: includes/CBXPetitionAdmin.php:2023 includes/CBXPetitionAdmin.php:2119
+#: includes/CBXPetitionPublic.php:335 includes/CBXPetitionPublic.php:375
 msgid "Petition:"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2018
+#: includes/CBXPetitionAdmin.php:2025
 msgid "Petition: Category"
 msgstr ""
 
@@ -1629,110 +1746,106 @@ msgstr ""
 msgid "Petition: Signatures"
 msgstr ""
 
-#: templates/admin/support.php:20
-msgid "Petition: Support & Docs"
-msgstr ""
-
-#: includes/CBXPetitionAdmin.php:2017
+#: includes/CBXPetitionAdmin.php:2024
 msgid "Petition: Tags"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:239
 #: includes/Helpers/PetitionHelper.php:241
+#: includes/Helpers/PetitionHelper.php:243
 msgid "Petitions"
 msgstr ""
 
 #. %s: Petition photo
-#: includes/CBXPetitionAdmin.php:1187
+#: includes/CBXPetitionAdmin.php:1194
 #, php-format
 msgid "Photo %s delete failed."
 msgstr ""
 
 #. %s: Petition photo
-#: includes/CBXPetitionAdmin.php:1183
+#: includes/CBXPetitionAdmin.php:1190
 #, php-format
 msgid "Photo %s deleted successfully."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1011 includes/CBXPetitionAdmin.php:1017
+#: includes/CBXPetitionAdmin.php:1018 includes/CBXPetitionAdmin.php:1024
 msgid "Photo delete failed, invalid petition."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1083
+#: includes/CBXPetitionAdmin.php:1090
 msgid "Photo delete failed, unknown file name."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1066
+#: includes/CBXPetitionAdmin.php:1073
 msgid "Photo deleted successfully."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2124
+#: includes/Helpers/PetitionHelper.php:2220
 msgid ""
 "Photo extensions that are allowable to upload, if all unchecked then jpg, "
 "jpeg, gif, png are allowed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1072
+#: includes/CBXPetitionAdmin.php:1079
 msgid "Photo thumb deleted failed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1070
+#: includes/CBXPetitionAdmin.php:1077
 msgid "Photo thumb deleted successfully."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:867
+#: includes/CBXPetitionAdmin.php:874
 msgid "Photo upload failed, file size is more than allowed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:861
+#: includes/CBXPetitionAdmin.php:868
 msgid "Photo upload failed, file type not allowed."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:808 includes/CBXPetitionAdmin.php:814
+#: includes/CBXPetitionAdmin.php:815 includes/CBXPetitionAdmin.php:821
 msgid "Photo upload failed, invalid petition."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2086 includes/Helpers/PetitionHelper.php:1484
+#: includes/CBXPetitionAdmin.php:2094 includes/Helpers/PetitionHelper.php:1502
 msgid "Photo upload failed, maximum allowed reached."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:976
+#: includes/CBXPetitionAdmin.php:983
 msgid "Photo upload failed, no file received or invalid file."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2089
+#: includes/CBXPetitionAdmin.php:2097
 msgid "Photo upload failed, wrong file extension."
 msgstr ""
 
 #. %d: photo maximum size in mb
-#: includes/CBXPetitionAdmin.php:2092
+#: includes/CBXPetitionAdmin.php:2100
 msgid "Photo upload failed, wrong file size(Max %d MB)."
 msgstr ""
 
 #. %d: image maximum size in mb
-#: includes/Helpers/PetitionHelper.php:1487
+#: includes/Helpers/PetitionHelper.php:1505
 msgid "Photo upload failed, wrong file size. Maximum allowed size %d MB"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2088 includes/Helpers/PetitionHelper.php:1485
+#: includes/CBXPetitionAdmin.php:2096 includes/Helpers/PetitionHelper.php:1503
 msgid "Photo upload failed, wrong file type."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:966
+#: includes/CBXPetitionAdmin.php:973
 msgid "Photo uploaded successfully."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1776
-#: includes/Helpers/PetitionHelper.php:2064
-#: includes/Helpers/PetitionHelper.php:2089
+#: includes/Helpers/PetitionHelper.php:1870
+#: includes/Helpers/PetitionHelper.php:2159
+#: includes/Helpers/PetitionHelper.php:2185
 msgid "Photos"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1125 includes/CBXPetitionAdmin.php:1132
+#: includes/CBXPetitionAdmin.php:1132 includes/CBXPetitionAdmin.php:1139
 msgid "Photos delete failed, invalid petition."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1331
+#: includes/Helpers/PetitionHelper.php:1349
 msgid "Plain Text"
 msgstr ""
 
@@ -1741,83 +1854,83 @@ msgid "Plain text"
 msgstr ""
 
 #. %1$s: Login Link
-#: templates/global/login_url.php:10
+#: templates/global/login_url.php:61
 #, php-format
 msgid "Please <a href=\"%1$s\">login</a> to access."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1449
-#: includes/Helpers/PetitionHelper.php:2399
+#: includes/Helpers/PetitionHelper.php:1467
+#: includes/Helpers/PetitionHelper.php:2495
 msgid "Please check the captcha."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1439
-#: includes/Helpers/PetitionHelper.php:2389
+#: includes/Helpers/PetitionHelper.php:1457
+#: includes/Helpers/PetitionHelper.php:2485
 msgid "Please enter a valid date ( ISO )."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1438
-#: includes/Helpers/PetitionHelper.php:2388
+#: includes/Helpers/PetitionHelper.php:1456
+#: includes/Helpers/PetitionHelper.php:2484
 msgid "Please enter a valid date."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1436
-#: includes/Helpers/PetitionHelper.php:2386
+#: includes/Helpers/PetitionHelper.php:1454
+#: includes/Helpers/PetitionHelper.php:2482
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1440
-#: includes/Helpers/PetitionHelper.php:2390
+#: includes/Helpers/PetitionHelper.php:1458
+#: includes/Helpers/PetitionHelper.php:2486
 msgid "Please enter a valid number."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1437
-#: includes/Helpers/PetitionHelper.php:2387
+#: includes/Helpers/PetitionHelper.php:1455
+#: includes/Helpers/PetitionHelper.php:2483
 msgid "Please enter a valid URL."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1445
-#: includes/Helpers/PetitionHelper.php:2395
+#: includes/Helpers/PetitionHelper.php:1463
+#: includes/Helpers/PetitionHelper.php:2491
 msgid "Please enter a value between {0} and {1} characters long."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1446
-#: includes/Helpers/PetitionHelper.php:2396
+#: includes/Helpers/PetitionHelper.php:1464
+#: includes/Helpers/PetitionHelper.php:2492
 msgid "Please enter a value between {0} and {1}."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1448
-#: includes/Helpers/PetitionHelper.php:2398
+#: includes/Helpers/PetitionHelper.php:1466
+#: includes/Helpers/PetitionHelper.php:2494
 msgid "Please enter a value greater than or equal to {0}."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1447
-#: includes/Helpers/PetitionHelper.php:2397
+#: includes/Helpers/PetitionHelper.php:1465
+#: includes/Helpers/PetitionHelper.php:2493
 msgid "Please enter a value less than or equal to {0}."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1444
-#: includes/Helpers/PetitionHelper.php:2394
+#: includes/Helpers/PetitionHelper.php:1462
+#: includes/Helpers/PetitionHelper.php:2490
 msgid "Please enter at least {0} characters."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1443
-#: includes/Helpers/PetitionHelper.php:2393
+#: includes/Helpers/PetitionHelper.php:1461
+#: includes/Helpers/PetitionHelper.php:2489
 msgid "Please enter no more than {0} characters."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1441
-#: includes/Helpers/PetitionHelper.php:2391
+#: includes/Helpers/PetitionHelper.php:1459
+#: includes/Helpers/PetitionHelper.php:2487
 msgid "Please enter only digits."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1442
-#: includes/Helpers/PetitionHelper.php:2392
+#: includes/Helpers/PetitionHelper.php:1460
+#: includes/Helpers/PetitionHelper.php:2488
 msgid "Please enter the same value again."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1435
-#: includes/Helpers/PetitionHelper.php:2385
+#: includes/Helpers/PetitionHelper.php:1453
+#: includes/Helpers/PetitionHelper.php:2481
 msgid "Please fix this field."
 msgstr ""
 
@@ -1825,48 +1938,49 @@ msgstr ""
 msgid "Please provide signature state."
 msgstr ""
 
-#: templates/emails/new_sign_admin_alert.php:76
+#: templates/emails/new_sign_admin_alert.php:78
+#: templates/emails/new_sign_owner_alert.php:76
 msgid ""
 "Please review the submission, take any necessary action if required, and "
 "follow up with the customer/user where appropriate."
 msgstr ""
 
-#: includes/CBXSetting.php:719 includes/CBXSetting.php:830
-#: includes/Helpers/PetitionHelper.php:2402
+#: includes/CBXSetting.php:1026 includes/CBXSetting.php:1137
+#: includes/Helpers/PetitionHelper.php:2498
 msgid "Please Select"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2416
+#: includes/Helpers/PetitionHelper.php:2512
 msgid "Please select recipients first"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1452
+#: includes/Helpers/PetitionHelper.php:1470
 msgid "Please wait, loading"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1647
+#: includes/Helpers/PetitionHelper.php:1741
 msgid "Png"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:296
+#: includes/Helpers/PetitionHelper.php:298
 msgid "Popular Categories"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:341
+#: includes/Helpers/PetitionHelper.php:343
 msgid "Popular Tags"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:237
+#: includes/Helpers/PetitionHelper.php:239
 msgctxt "Post Type General Name"
 msgid "Petitions"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:238
+#: includes/Helpers/PetitionHelper.php:240
 msgctxt "Post Type Singular Name"
 msgid "Petition"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1878
+#: includes/Helpers/PetitionHelper.php:1972
 msgid "Post Type, Taxonomy and Slug"
 msgstr ""
 
@@ -1874,11 +1988,12 @@ msgstr ""
 msgid "Previous page"
 msgstr ""
 
-#: templates/admin/support.php:248
+#: templates/admin/support.php:291
 msgid "Pro Addon Support"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1457
+#: includes/Helpers/PetitionHelper.php:1475
+#: includes/Helpers/PetitionHelper.php:2514
 msgid "Read More"
 msgstr ""
 
@@ -1886,7 +2001,7 @@ msgstr ""
 msgid "Reasons for signing"
 msgstr ""
 
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:68
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:69
 #: templates/admin/email_manager_list.php:28
 msgid "Recipient(s)"
 msgstr ""
@@ -1899,36 +2014,40 @@ msgstr ""
 msgid "Reply to email"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2328
+#: includes/Helpers/PetitionHelper.php:2424
 msgid "Request failed, please reload the page."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2288
+#: includes/Helpers/PetitionHelper.php:2384
 msgid "Reset all section"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2290
+#: includes/Helpers/PetitionHelper.php:2386
 msgid "Reset Sections"
 msgstr ""
 
-#: templates/admin/support.php:227
+#: templates/admin/admin-metabox.php:52
+msgid "Result/Outcome"
+msgstr ""
+
+#: templates/admin/support.php:270
 msgid "Review & Rate CBX Petition for WordPress"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1532 includes/CBXPetitionAdmin.php:1533
+#: includes/CBXPetitionAdmin.php:1539 includes/CBXPetitionAdmin.php:1540
 msgid "Reviews"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1329
+#: includes/Helpers/PetitionHelper.php:1347
 msgid "Rich Html Email"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2359
+#: includes/Helpers/PetitionHelper.php:2455
 #: templates/admin/email_manager_edit.php:43
 msgid "Save"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2364
+#: includes/Helpers/PetitionHelper.php:2460
 msgid "save and close"
 msgstr ""
 
@@ -1936,7 +2055,7 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: includes/CBXSetting.php:1436 templates/admin/settings.php:39
+#: includes/CBXSetting.php:657 templates/admin/settings.php:39
 msgid "Save Settings"
 msgstr ""
 
@@ -1944,7 +2063,7 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:297
+#: includes/Helpers/PetitionHelper.php:299
 msgid "Search Categories"
 msgstr ""
 
@@ -1952,24 +2071,24 @@ msgstr ""
 msgid "Search keyword"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:247
+#: includes/Helpers/PetitionHelper.php:249
 msgid "Search Petition"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:342
+#: includes/Helpers/PetitionHelper.php:344
 msgid "Search Tags"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2403
+#: includes/Helpers/PetitionHelper.php:2499
 msgid "Search..."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2323
+#: includes/CBXPetitionAdmin.php:2331
 msgid "Security check failed!"
 msgstr ""
 
 #: includes/CBXPetitionAdmin.php:308 includes/CBXPetitionAdmin.php:373
-#: includes/CBXPetitionPublic.php:424
+#: includes/CBXPetitionPublic.php:429
 msgid "Security token verify failed, please refresh or reload."
 msgstr ""
 
@@ -1978,15 +2097,19 @@ msgstr ""
 msgid "Seems <strong>Petition ID</strong> doesn't belong to any valid Petition"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2407
+#: includes/Helpers/PetitionHelper.php:2503
 msgid "Select Media"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1154
+#: templates/admin/admin-metabox.php:334
+msgid "Select Outcome"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:1172
 msgid "Select page"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2370
+#: includes/Helpers/PetitionHelper.php:2466
 msgid "selection slider"
 msgstr ""
 
@@ -1994,19 +2117,23 @@ msgstr ""
 msgid "Sends notification to admin on new sign."
 msgstr ""
 
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:25
+msgid "Sends notification to petition owner on new sign."
+msgstr ""
+
 #: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:25
 msgid "Sends notification to user on new sign."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:293
+#: includes/Helpers/PetitionHelper.php:295
 msgid "Separate Categories with commas"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:338
+#: includes/Helpers/PetitionHelper.php:340
 msgid "Separate Tags with commas"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:107 includes/CBXPetitionAdmin.php:1504
+#: includes/CBXPetitionAdmin.php:107 includes/CBXPetitionAdmin.php:1511
 msgid "Settings"
 msgstr ""
 
@@ -2014,11 +2141,11 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1829
+#: includes/Helpers/PetitionHelper.php:1923
 msgid "Show nothing!"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2049
+#: includes/Helpers/PetitionHelper.php:2143
 msgid "Show petition features before or after content"
 msgstr ""
 
@@ -2034,11 +2161,11 @@ msgstr ""
 msgid "Show Petition Title"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1995
+#: includes/Helpers/PetitionHelper.php:2089
 msgid "Show Register link to guest"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1996
+#: includes/Helpers/PetitionHelper.php:2090
 msgid ""
 "Show register link to guest, depends on if registration is enabled in "
 "wordpress core"
@@ -2060,27 +2187,27 @@ msgid ""
 "%2$s</strong></a>"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1778
+#: includes/Helpers/PetitionHelper.php:1872
 msgid "Sign form"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:928
+#: includes/CBXPetitionPublic.php:933
 msgid "Sign Now"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2015
+#: includes/Helpers/PetitionHelper.php:2109
 msgid "Sign Status after Verify"
 msgstr ""
 
-#: templates/petition/sign-form.php:171
+#: templates/petition/sign-form.php:166
 msgid "Sign the petition as guest user"
 msgstr ""
 
-#: templates/petition/sign-form.php:269
+#: templates/petition/sign-form.php:264
 msgid "Sign This Petition"
 msgstr ""
 
-#: includes/CBXPetitionShortCodes.php:270
+#: includes/CBXPetitionShortCodes.php:265
 msgid "Sign this Petition"
 msgstr ""
 
@@ -2088,24 +2215,25 @@ msgstr ""
 msgid "Signature approval email alert for user"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2031
+#: includes/Helpers/PetitionHelper.php:2125
 msgid "Signature Comment Required"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2032
+#: includes/Helpers/PetitionHelper.php:2126
 msgid ""
 "Signature comment text required or not, if required at least 50 chars long"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:366
+#: includes/CBXPetitionPublic.php:371
 msgid "Signature Deleted Successfully"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:355 includes/CBXPetitionPublic.php:766
+#: includes/CBXPetitionAdmin.php:355 includes/CBXPetitionPublic.php:771
 msgid "Signature deleted successfully."
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:45
+#: templates/emails/new_sign_owner_alert.php:43
 #: templates/emails/new_sign_user_alert.php:49
 #: templates/emails/sign_approve_user_email.php:37
 msgid "Signature Details:"
@@ -2116,31 +2244,32 @@ msgstr ""
 msgid "Signature Edit: ID - %d"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:332
+#: includes/CBXPetitionPublic.php:337
 msgid "Signature Email:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2066
-#: includes/Helpers/PetitionHelper.php:2091
+#: includes/Helpers/PetitionHelper.php:2161
+#: includes/Helpers/PetitionHelper.php:2187
 msgid "Signature Form"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2067
-#: includes/Helpers/PetitionHelper.php:2092
+#: includes/Helpers/PetitionHelper.php:2162
+#: includes/Helpers/PetitionHelper.php:2188
 msgid "Signature Listing"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2023
+#: includes/Helpers/PetitionHelper.php:2117
 msgid "Signature Listing Per Page"
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:69
+#: templates/emails/new_sign_owner_alert.php:67
 #: templates/emails/new_sign_user_alert.php:73
 #: templates/emails/sign_approve_user_email.php:61
 msgid "Signature Status:"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:70
+#: templates/admin/admin-metabox.php:79
 msgid "Signature Target(*)"
 msgstr ""
 
@@ -2148,15 +2277,15 @@ msgstr ""
 msgid "Signature updated successfully."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:236
+#: includes/CBXPetitionPublic.php:241
 msgid ""
 "Signature validated successfully. No email will be sent to inform this. Site "
 "admin will check your request and signature confirmation will be set as per "
 "system setting."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:88 includes/CBXPetitionAdmin.php:659
-#: includes/CBXPetitionAdmin.php:724 includes/Helpers/PetitionHelper.php:1779
+#: includes/CBXPetitionAdmin.php:88 includes/CBXPetitionAdmin.php:666
+#: includes/CBXPetitionAdmin.php:731 includes/Helpers/PetitionHelper.php:1873
 msgid "Signatures"
 msgstr ""
 
@@ -2167,7 +2296,7 @@ msgid "Signatures from petition \"<strong>%s</strong>\""
 msgstr ""
 
 #. %1$d: signature count , %2$d: signature target, %3$s: signature target ratio
-#: includes/CBXPetitionAdmin.php:2167
+#: includes/CBXPetitionAdmin.php:2175
 #, php-format
 msgid "Signatures: %1$d of %2$d (%3$s)"
 msgstr ""
@@ -2184,7 +2313,11 @@ msgstr ""
 msgid "Single Petition Summary Widget for CBX Petition"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:434
+#: includes/Helpers/petition_functions.php:698
+msgid "Some or all major objectives were achieved partially"
+msgstr ""
+
+#: includes/CBXPetitionPublic.php:439
 msgid "Sorry guest user not allowed to vote"
 msgstr ""
 
@@ -2192,20 +2325,20 @@ msgstr ""
 msgid "Sorry! Invalid signature id"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:714
+#: includes/CBXPetitionPublic.php:719
 msgid "Sorry! Invalid signature id."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:615
+#: includes/CBXPetitionPublic.php:620
 msgid ""
 "Sorry! Problem during signing request, please check again and try again."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:358 includes/CBXPetitionPublic.php:769
+#: includes/CBXPetitionAdmin.php:358 includes/CBXPetitionPublic.php:774
 msgid "Sorry! Signature delete failed."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:724
+#: includes/CBXPetitionPublic.php:729
 msgid "Sorry! Signature not found."
 msgstr ""
 
@@ -2217,7 +2350,7 @@ msgstr ""
 msgid "Sorry! You are not authorized to delete signature."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:742
+#: includes/CBXPetitionPublic.php:747
 msgid "Sorry! You are not authorized to delete this signature."
 msgstr ""
 
@@ -2225,15 +2358,15 @@ msgstr ""
 msgid "Sorry! You are not authorized to edit signature."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:707
+#: includes/CBXPetitionPublic.php:712
 msgid "Sorry! You must be logged in to delete your signature."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:383
+#: includes/CBXPetitionPublic.php:388
 msgid "Sorry, failed to delete signature. Please try again or contact support."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2359
+#: includes/CBXPetitionAdmin.php:2367
 msgid "Sorry, invalid email id"
 msgstr ""
 
@@ -2246,101 +2379,105 @@ msgstr ""
 msgid "Sorry, log in feature is not available from this area."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:165
+#: includes/CBXPetitionPublic.php:170
 msgid ""
 "Sorry, no activation code found. Please follow correct url from your email "
 "notification."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:296
+#: includes/CBXPetitionPublic.php:301
 msgid ""
 "Sorry, no delete token found. Please follow correct url from your email "
 "notification."
 msgstr ""
 
-#: templates/petition/sign-form.php:126
+#: templates/petition/sign-form.php:121
 msgid "Sorry, petition already expired"
 msgstr ""
 
 #. %s: petition expire date
-#: includes/CBXPetitionShortCodes.php:226
+#: includes/CBXPetitionShortCodes.php:222
 #, php-format
 msgid "Sorry, petition already expired on %s"
 msgstr ""
 
-#: templates/petition/sign-form.php:118
+#: templates/petition/sign-form.php:113
 msgid "Sorry, petition did not start yet."
 msgstr ""
 
-#: includes/CBXPetitionShortCodes.php:214
+#: includes/CBXPetitionShortCodes.php:210
 msgid "Sorry, Petition expire date is not set yet."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1454
+#: includes/Helpers/PetitionHelper.php:1472
 msgid "Sorry, request failed, please submit again"
 msgstr ""
 
-#: includes/CBXPetitionShortCodes.php:139
+#: includes/CBXPetitionShortCodes.php:135
 msgid "Sorry, seems not a valid petition."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:180
+#: includes/CBXPetitionPublic.php:185
 msgid ""
 "Sorry, seems you are currently logged in as system user but this "
 "verification process is for guest user only."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:245
+#: includes/CBXPetitionPublic.php:250
 msgid "Sorry, signature found but validation failed."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:262
+#: includes/CBXPetitionPublic.php:267
 msgid "Sorry, signature not found or already validated."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:398
+#: includes/CBXPetitionPublic.php:403
 msgid "Sorry, signature not found or invalid delete token."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2236 includes/CBXPetitionAdmin.php:2262
-#: includes/CBXPetitionAdmin.php:2301
+#: includes/CBXPetitionAdmin.php:2244 includes/CBXPetitionAdmin.php:2270
+#: includes/CBXPetitionAdmin.php:2309
 msgid "Sorry, you don't have enough permission"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1413
+#: includes/CBXPetitionAdmin.php:1420
 msgid "Sorry, you don't have enough permission to delete banner"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:997
+#: includes/CBXPetitionAdmin.php:1004
 msgid "Sorry, you don't have enough permission to delete photo"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1110
+#: includes/CBXPetitionAdmin.php:1117
 msgid "Sorry, you don't have enough permission to delete photos"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1228
+#: includes/CBXPetitionAdmin.php:1235
 msgid "Sorry, you don't have enough permission to upload banner"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:794
+#: includes/CBXPetitionAdmin.php:801
 msgid "Sorry, you don't have enough permission to upload photo"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:2078
+#: includes/CBXPetitionAdmin.php:2085
 msgid "Sort"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1774
+#: includes/CBXPetitionPublic.php:1051
+msgid "Start a new campaign"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:1868
 msgid "Stat"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1734
+#: includes/CBXPetitionAdmin.php:1741
 msgid "State"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2062
-#: includes/Helpers/PetitionHelper.php:2087
+#: includes/Helpers/PetitionHelper.php:2156
+#: includes/Helpers/PetitionHelper.php:2182
 msgid "Statistics"
 msgstr ""
 
@@ -2354,22 +2491,27 @@ msgid "Status(All)"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:539
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:76
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:71
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:69
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:77
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:78
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:74
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:70
 msgid "Subject"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1463
-#: includes/Helpers/PetitionHelper.php:2375
+#: includes/Helpers/PetitionHelper.php:1481
+#: includes/Helpers/PetitionHelper.php:2471
 msgid "Success"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:678
+msgid "Superseded"
 msgstr ""
 
 #: templates/admin/settings.php:35
 msgid "Support & Docs"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1649
+#: includes/Helpers/PetitionHelper.php:1743
 msgid "Svg"
 msgstr ""
 
@@ -2377,66 +2519,64 @@ msgstr ""
 msgid "System User/Guest"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1921
+#: includes/Helpers/PetitionHelper.php:2015
 msgid "Tag Slug"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:329
+#: includes/Helpers/PetitionHelper.php:331
 msgid "Tags"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:345
+#: includes/Helpers/PetitionHelper.php:347
 msgid "Tags list"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:346
+#: includes/Helpers/PetitionHelper.php:348
 msgid "Tags list navigation"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2412
+#: includes/Helpers/PetitionHelper.php:2508
 msgid "Take your pick..."
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:657
+#: includes/CBXPetitionAdmin.php:664
 msgid "Target"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:282
+#: includes/Helpers/PetitionHelper.php:284
 msgctxt "Taxonomy General Name"
 msgid "Categories"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:327
+#: includes/Helpers/PetitionHelper.php:329
 msgctxt "Taxonomy General Name"
 msgid "Tags"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:283
+#: includes/Helpers/PetitionHelper.php:285
 msgctxt "Taxonomy Singular Name"
 msgid "Category"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:328
+#: includes/Helpers/PetitionHelper.php:330
 msgctxt "Taxonomy Singular Name"
 msgid "Tag"
 msgstr ""
 
 #: includes/Emails/CBXPetitionEmail.php:556
-#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:93
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:88
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:86
+#: includes/Emails/CBXPetitionNewSignAdminAlertEmail.php:94
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:95
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:91
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:87
 msgid "Text to appear below the main email content."
 msgstr ""
 
-#: templates/emails/new_sign_admin_alert.php:96
+#: templates/emails/new_sign_admin_alert.php:90
+#: templates/emails/new_sign_owner_alert.php:89
 msgid "Thank you"
 msgstr ""
 
-#: templates/emails/new_sign_admin_alert.php:92
-msgid "Thank you for advocating for this cause!"
-msgstr ""
-
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:243
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:250
 msgid "Thank You for Signing the Petition!"
 msgstr ""
 
@@ -2446,24 +2586,19 @@ msgid ""
 "in making a difference."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:603
+#: includes/CBXPetitionPublic.php:608
 msgid ""
 "Thank you for signing this petition. Your signature has been submitted and "
 "counted toward this petition's goal. Your support helps drive meaningful "
 "change."
 msgstr ""
 
-#: templates/emails/new_sign_user_alert.php:112
 #: templates/emails/sign_approve_user_email.php:87
 msgid "Thank you for your support! Stay tuned for updates."
 msgstr ""
 
-#: templates/emails/new_sign_user_alert.php:88
-msgid "Thank you."
-msgstr ""
-
 #. 1: plugin version 2. codeboxr website url
-#: includes/CBXPetitionAdmin.php:1612
+#: includes/CBXPetitionAdmin.php:1619
 #, php-format
 msgid ""
 "Thanks for installing/deactivating <strong>CBX Petition</strong> V%1$s - <a "
@@ -2471,14 +2606,14 @@ msgid ""
 msgstr ""
 
 #. 1: plugin version 2. team url
-#: includes/CBXPetitionAdmin.php:1644
+#: includes/CBXPetitionAdmin.php:1651
 #, php-format
 msgid ""
 "Thanks for upgrading <strong>CBX Petition</strong> V%1$s - <a href=\"%2$s\" "
 "target=\"_blank\">Codeboxr Team</a>"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:43
+#: templates/admin/admin-metabox.php:49
 msgid "The Letter"
 msgstr ""
 
@@ -2490,43 +2625,43 @@ msgstr ""
 msgid "The Letter:"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2227
+#: includes/Helpers/PetitionHelper.php:2323
 msgid ""
 "The text to appear at the email footer. Syntax available - <code>{site_title}"
 "</code>"
 msgstr ""
 
-#: templates/admin/support.php:62
+#: templates/admin/support.php:61
 msgid "Third Party plugin Integration"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1434
-#: includes/Helpers/PetitionHelper.php:2384
+#: includes/Helpers/PetitionHelper.php:1452
+#: includes/Helpers/PetitionHelper.php:2480
 msgid "This field is required."
 msgstr ""
 
 #. %s: content
-#: includes/CBXSetting.php:813
+#: includes/CBXSetting.php:1120
 #, php-format
 msgid "This page doesn't have shortcode %s"
 msgstr ""
 
 #. %s: content
-#: includes/CBXSetting.php:809
+#: includes/CBXSetting.php:1116
 #, php-format
 msgid "This page has shortcode %s"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:503
+#: includes/CBXPetitionPublic.php:508
 msgid "This petition has been signed using this email."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2289
+#: includes/Helpers/PetitionHelper.php:2385
 msgid "This will reset all option/section created by this plugin."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1461
-#: includes/Helpers/PetitionHelper.php:2373
+#: includes/Helpers/PetitionHelper.php:1479
+#: includes/Helpers/PetitionHelper.php:2469
 msgid "Tip"
 msgstr ""
 
@@ -2535,6 +2670,7 @@ msgid "Title"
 msgstr ""
 
 #: templates/emails/new_sign_admin_alert.php:33
+#: templates/emails/new_sign_owner_alert.php:31
 #: templates/emails/new_sign_user_alert.php:30
 #: templates/emails/sign_approve_user_email.php:25
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:121
@@ -2544,11 +2680,15 @@ msgid "Title:"
 msgstr ""
 
 #. %s: activation link
-#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:190
+#: includes/Emails/CBXPetitionNewSignUserAlertEmail.php:194
 #, php-format
 msgid ""
 "To confirm your signature request, please verify your email address by <a "
 "href=\"%s\">clicking this url.</a>"
+msgstr ""
+
+#: templates/emails/new_sign_user_alert.php:90
+msgid "To confirm your signature request, please verify your email address by."
 msgstr ""
 
 #. %s: petition sign url
@@ -2556,23 +2696,32 @@ msgstr ""
 msgid "To edit click this url."
 msgstr ""
 
-#: includes/CBXSetting.php:1410
+#: includes/CBXSetting.php:631
 msgid "Toggle All Sections"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2356
+#: includes/Helpers/PetitionHelper.php:2452
 msgid "toggle color picker dialog"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1851
+#: includes/Helpers/PetitionHelper.php:1945
 msgid "Tools"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2270
+#: includes/Helpers/PetitionHelper.php:2366
 msgid "Tools Settings"
 msgstr ""
 
+#: includes/CBXPetitionPublic.php:1028
+msgid "Total Petitions"
+msgstr ""
+
+#: includes/CBXPetitionPublic.php:1043
+msgid "Total Signatures"
+msgstr ""
+
 #: templates/emails/new_sign_admin_alert.php:38
+#: templates/emails/new_sign_owner_alert.php:36
 #: templates/emails/new_sign_user_alert.php:35
 #: templates/emails/sign_approve_user_email.php:30
 msgid "Total Signatures:"
@@ -2583,7 +2732,7 @@ msgstr ""
 msgid "Total Signatures: %d"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1539 includes/CBXPetitionAdmin.php:1540
+#: includes/CBXPetitionAdmin.php:1546 includes/CBXPetitionAdmin.php:1547
 msgid "Try Pro Addon"
 msgstr ""
 
@@ -2591,20 +2740,24 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:613
+#: includes/Helpers/PetitionHelper.php:615
 msgid "Unapproved"
 msgstr ""
 
-#: includes/CBXSetting.php:651 includes/Helpers/PetitionHelper.php:2471
+#: includes/CBXSetting.php:959 includes/Helpers/PetitionHelper.php:2571
 msgid "Uncheck All"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:680
+msgid "Unknown"
 msgstr ""
 
 #: includes/CBXPetitionAdmin.php:422
 msgid "Unknown signature status"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:427
-#: includes/Helpers/PetitionHelper.php:452
+#: includes/Helpers/PetitionHelper.php:429
+#: includes/Helpers/PetitionHelper.php:454
 msgid "Unnamed"
 msgstr ""
 
@@ -2613,15 +2766,15 @@ msgstr ""
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:610
+#: includes/Helpers/PetitionHelper.php:612
 msgid "Unverified"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:291
+#: includes/Helpers/PetitionHelper.php:293
 msgid "Update Category"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:246
+#: includes/Helpers/PetitionHelper.php:248
 msgid "Update Petition"
 msgstr ""
 
@@ -2629,80 +2782,88 @@ msgstr ""
 msgid "Update Sign"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:336
+#: includes/Helpers/PetitionHelper.php:338
 msgid "Update Tag"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2406
+#: includes/Helpers/PetitionHelper.php:2502
 msgid "Upload"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:189
+#: templates/admin/admin-metabox.php:174
 msgid "Upload Banner"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:138
+#: templates/admin/admin-metabox.php:124
 msgid "Upload Photo(s)"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1928
+#: includes/Helpers/PetitionHelper.php:2022
 msgid "Use Custom Template"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1929
+#: includes/Helpers/PetitionHelper.php:2023
 msgid ""
 "Use custom template for details petition, archive, taxonomy from plugin's "
 "template folder"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2358
+#: includes/Helpers/PetitionHelper.php:2454
 msgid "use previous color"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1775
-#: includes/Helpers/PetitionHelper.php:2063
-#: includes/Helpers/PetitionHelper.php:2088
-#: templates/admin/admin-metabox.php:40
+#: templates/emails/new_sign_user_alert.php:95
+msgid "Verify"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:1869
+#: includes/Helpers/PetitionHelper.php:2158
+#: includes/Helpers/PetitionHelper.php:2184
+#: templates/admin/admin-metabox.php:46
 msgid "Video"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:232
+#: templates/admin/admin-metabox.php:217
 msgid "Video Description"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:221
+#: templates/admin/admin-metabox.php:206
 msgid "Video Title"
 msgstr ""
 
-#: templates/admin/admin-metabox.php:226
+#: templates/admin/admin-metabox.php:211
 msgid "Video Url(Youtube)"
 msgstr ""
 
-#: includes/CBXSetting.php:823 templates/admin/admin-signs-listing.php:76
+#: includes/CBXSetting.php:1130 templates/admin/admin-signs-listing.php:76
 msgid "View"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:686
+#: includes/CBXPetitionAdmin.php:693
 msgid "View all signatures for this petition"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1893
+#: includes/Helpers/PetitionHelper.php:1987
 msgid "View Archive"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:292
+#: includes/Helpers/PetitionHelper.php:294
 msgid "View Category"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:373 includes/Helpers/PetitionHelper.php:242
+#: includes/CBXPetitionPublic.php:378 includes/Helpers/PetitionHelper.php:244
 msgid "View Petition"
 msgstr ""
 
-#: includes/CBXPetitionAdmin.php:1503
+#: includes/CBXPetitionAdmin.php:1510
 msgid "View settings"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:337
+#: templates/emails/new_sign_user_alert.php:113
+msgid "View Signature"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:339
 msgid "View Tag"
 msgstr ""
 
@@ -2710,14 +2871,14 @@ msgstr ""
 msgid "View User"
 msgstr ""
 
-#: templates/emails/new_sign_user_alert.php:109
+#: templates/emails/new_sign_user_alert.php:108
 #: templates/emails/sign_approve_user_email.php:84
 msgid ""
 "Want to make an even bigger impact? Share this petition with your friends "
 "and network."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1648
+#: includes/Helpers/PetitionHelper.php:1742
 msgid "Webp"
 msgstr ""
 
@@ -2728,62 +2889,70 @@ msgid ""
 "supporting this cause."
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2016
+#: includes/Helpers/PetitionHelper.php:2110
 msgid "What will be status when a guest user verify sign from email"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1953
+#: includes/Helpers/PetitionHelper.php:2047
 msgid "What will be status when a new sign is requested?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2171
+#: includes/Helpers/PetitionHelper.php:2267
 msgid "What will be the maximum banner size in MB?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2195
+#: includes/Helpers/PetitionHelper.php:2291
 msgid "What will be the maximum height of banner?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2140
+#: includes/Helpers/PetitionHelper.php:2236
 msgid "What will be the maximum height of photo?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2156
+#: includes/Helpers/PetitionHelper.php:2252
 msgid "What will be the maximum height of thumbnail photo?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2116
+#: includes/Helpers/PetitionHelper.php:2212
 msgid "What will be the maximum photo size in MB?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2187
+#: includes/Helpers/PetitionHelper.php:2283
 msgid "What will be the maximum width of banner?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2132
+#: includes/Helpers/PetitionHelper.php:2228
 msgid "What will be the maximum width of photo?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2148
+#: includes/Helpers/PetitionHelper.php:2244
 msgid "What will be the maximum width of thumbnail photo?"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2075
+#: includes/Helpers/PetitionHelper.php:2170
 msgid "Which shortcode/blocks will be added after content"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:2056
+#: includes/Helpers/PetitionHelper.php:2150
 msgid "Which shortcode/blocks will be added before content"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1827
+#: includes/Helpers/petition_functions.php:676
+msgid "Withdrawn"
+msgstr ""
+
+#: includes/Helpers/petition_functions.php:673
+msgid "Won"
+msgstr ""
+
+#: includes/Helpers/PetitionHelper.php:1921
 msgid "WordPress Core Login Form"
 msgstr ""
 
-#: includes/Helpers/PetitionHelper.php:1966
-#: includes/Helpers/PetitionHelper.php:2001
-#: includes/Helpers/PetitionHelper.php:2035
-#: includes/Helpers/PetitionHelper.php:2281
+#: includes/Helpers/PetitionHelper.php:2060
+#: includes/Helpers/PetitionHelper.php:2095
+#: includes/Helpers/PetitionHelper.php:2129
+#: includes/Helpers/PetitionHelper.php:2377
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:170
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:183
 #: includes/Widgets/Classic/CBXPetitionLatestWidget.php:196
@@ -2791,12 +2960,12 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:338
+#: includes/CBXPetitionPublic.php:343
 msgid "Yes, Delete My Signature"
 msgstr ""
 
 #. %1$s: policy page url, %2$s: terms page link
-#: templates/petition/sign-form.php:254
+#: templates/petition/sign-form.php:249
 #, php-format
 msgid ""
 "YES, I agree with <a href=\"%1$s\" target=\"_blank\">Privacy policy</a> and "
@@ -2807,25 +2976,25 @@ msgstr ""
 msgid "You"
 msgstr ""
 
-#: templates/petition/sign-form.php:135
+#: templates/petition/sign-form.php:130
 msgid "You already signed the petition, thank you."
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:328
+#: includes/CBXPetitionPublic.php:333
 msgid ""
 "You are about to delete your signature from this petition. This action "
 "cannot be undone."
 msgstr ""
 
 #. %1$s: user name , %2$s: logout link
-#: templates/petition/sign-form.php:138 templates/petition/sign-form.php:208
+#: templates/petition/sign-form.php:133 templates/petition/sign-form.php:203
 #, php-format
 msgid ""
 "You are logged in as <strong>%1$s</strong>, <a class=\"cbxpetition-sign-"
 "logout-confirm\" href=\"%2$s\">Logout?</a>"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:510
+#: includes/CBXPetitionPublic.php:515
 msgid "You must agree to privacy terms and conditions."
 msgstr ""
 
@@ -2833,14 +3002,18 @@ msgstr ""
 msgid "Your Email:"
 msgstr ""
 
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:226
+#: includes/Emails/CBXPetitionNewSignPetitionOwnerAlertEmail.php:244
+msgid "Your Petition Received a New Signature"
+msgstr ""
+
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:228
 msgid "Your Signature Approved"
 msgstr ""
 
-#: includes/Emails/CBXPetitionSignApproveUserEmail.php:216
+#: includes/Emails/CBXPetitionSignApproveUserEmail.php:218
 msgid "Your Signature Has Been Approved!"
 msgstr ""
 
-#: includes/CBXPetitionPublic.php:368
+#: includes/CBXPetitionPublic.php:373
 msgid "Your signature has been successfully removed from this petition."
 msgstr ""

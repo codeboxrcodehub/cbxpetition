@@ -59,7 +59,7 @@ do_action( 'cbxpetition_email_header', $email_heading, $email ); ?>
 
                 <tr>
                     <td class="form-label"><?php echo esc_html__( 'Signature Status:', 'cbxpetition' ); ?></td>
-                    <td class="form-value">{signature_status}</td>
+                    <td class="form-value"><span class="component_status_{signature_status_slug}">{signature_status}</span></td>
                 </tr>
             </table>
         </div>

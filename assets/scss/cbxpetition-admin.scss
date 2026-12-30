@@ -13,9 +13,6 @@
 @import  "petition/petition-add-edit";
 
 
-
-
-
 .cbxpetition_display_none {
   display: none !important;
 }
@@ -119,7 +116,7 @@ input:not(.magic-checkbox):not(.vtl-tbody-checkbox):not(.vtl-thead-checkbox)[typ
 }
 
 .cbxpetition-page-wrapper{
-  margin-top: 50px;
+  margin-top: 20px;
   .container{
     max-width: 1200px;
   }
@@ -354,11 +351,11 @@ input:not(.magic-checkbox):not(.vtl-tbody-checkbox):not(.vtl-thead-checkbox)[typ
 
 .cbx-chota{
   #dashlisting_toolbar{
-    padding: 10px;
-    background-color: #EFF0FD;
-    border: 1px solid #5d5dff33;
-    border-radius: 10px;
-    box-shadow: 0 10px 22px 0 rgba(0,4,32,.05) !important;
+    //padding: 10px;
+    //background-color: #EFF0FD;
+    //border: 1px solid #5d5dff33;
+    //border-radius: 10px;
+    //box-shadow: 0 10px 22px 0 rgba(0,4,32,.05) !important;
 
     h2{
       margin-bottom: 0 !important;
@@ -399,11 +396,136 @@ input:not(.magic-checkbox):not(.vtl-tbody-checkbox):not(.vtl-thead-checkbox)[typ
 
 .metabox-prefs{
   input[type=radio]:checked{
-    //border: 0 none !important;
     background: none !important;
     &:before{
       top: 4px;
       left: 4px;
+    }
+  }
+}
+
+@import '../../../../../cbxdesign/chota/changelog';
+
+#cbxpetition_admin_dashboard {
+  margin-top: 50px;
+
+  .cbxpetition_dashboard_inside {
+    background: #ffffff;
+    border: 1px solid #e7e8ee;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(20, 20, 30, .04), 0 8px 24px -12px rgba(20, 20, 30, .10);
+    padding: 20px;
+  }
+
+  /* Stat row */
+  .petition-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 26px;
+
+    .petition-dashboard-stat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid #e7e8ee;
+      background: linear-gradient(180deg, #fff, #fbfbfd);
+
+      &__icon {
+        flex: 0 0 auto;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fdecea;
+        color: #f44336;
+
+        svg {
+          width: 22px;
+          height: 22px;
+        }
+      }
+
+      &__value {
+        font-size: 1.6rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      &__label {
+        font-size: .82rem;
+        color: #5b6270;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+
+  /* Create petition CTA card (3rd stat slot) */
+  .petition-dashboard-cta {
+    grid-column: span 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: #f44336;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #f44336;
+    transition: background .15s ease, transform .12s ease;
+
+    &:hover {
+      background: #d32f2f;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__title {
+      font-weight: 700;
+      font-size: .98rem;
+    }
+
+    &__sub {
+      font-size: .78rem;
+      opacity: .85;
+      margin-top: 1px;
+    }
+
+    &__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
     }
   }
 }

@@ -67,7 +67,9 @@ do_action( 'cbxpetition_email_header', $email_heading, $email ); ?>
 
                 <tr>
                     <td class="form-label"><?php echo esc_html__( 'Signature Status:', 'cbxpetition' ); ?></td>
-                    <td class="form-value">{signature_status}</td>
+                    <td class="form-value">
+                        <span class="component_status_{signature_status_slug}">{signature_status}</span>
+                    </td>
                 </tr>
             </table>
         </div>
@@ -84,14 +86,6 @@ do_action( 'cbxpetition_email_header', $email_heading, $email ); ?>
                 </td>
             </tr>
         </table>
-
-        <p class="message">
-            <?php esc_html_e( 'Encourage more signatures by sharing your petition.', 'cbxpetition' ); ?>
-        </p>
-        <p class="message">
-            <?php esc_html_e( 'Thank you for advocating for this cause!', 'cbxpetition' ); ?>
-        </p>
-
         <p class="message" style="margin-top:25px;">
             <?php esc_html_e( 'Thank you', 'cbxpetition' ); ?>,<br>
             <strong>{site_title}</strong>
